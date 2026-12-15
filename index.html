@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FRONTIER//NEXUS · mockup</title>
+<link rel="stylesheet" href="neon-look.css">
+<link rel="stylesheet" href="starmap.css">
+<link rel="stylesheet" href="auctions.css">
+<link rel="stylesheet" href="nexus-accents.css">
+</head>
+<body class="nx">
+<main class="nx-wrap">
+  <header id="head"></header>
+  <div id="asbar"></div>
+  <nav class="nx-tabs" id="tabs"></nav>
+  <div id="notices"></div>
+  <section id="view"></section>
+  <div class="nx-foot">FRONTIER//NEXUS · MOCKUP · BUILD 0</div>
+</main>
+
+<div id="ticker" class="tk-dock"></div>
+<script type="module">
+import { startFx } from "./fx.js";
+import { LOOK, LOOK_PALETTE, applyLook } from "./look.js";
+await applyLook();
+import { mountNeonHeader } from "./neon-header.js";
+import { mountStarmap } from "./starmap.js";
+import { mountAllAuctions } from "./auctions-all.js";
+import { mountNodes } from "./nodes-tab.js";
+import { mountC8Grid } from "./c8-grid.js";
+import { mountC8Shops, mountC8Auctions, mountC8BuyOrders } from "./c8-market.js";
+import { mountC8Lists, mountC8Armory, armorySlots } from "./c8-panels.js";
+import { mountC8Projects } from "./c8-projects.js";
+import { mountC8Service } from "./c8-service.js";
+import { mountC8Activity, mountC8Assets, myPins } from "./c8-assets.js";
+import { mountNotices } from "./c8-notices.js";
+import { mountC8Hall } from "./c8-hall.js";
+import { mountC8Desk } from "./c8-desk.js";
+import { mountC8Access } from "./c8-access.js";
+import { mountC8Ships } from "./c8-ship.js";
+import { mountFreight } from "./freight-tab.js";
+import { mountTurrets } from "./turret-tab.js";
+import { loadCounts, countOf } from "./tab-counts.js";
+import { mountBounties } from "./bounty-tab.js";
+import { mountToll } from "./toll-tab.js";
+import { mountTicker, tickerStats, onTicker, tickerPulse, tickerRecent } from "./chain-ticker.js";
+import { efmapSystems } from "./efmap.js";
+import { mountAdmin, visibleTabs, previewingAs, setPreview } from "./admin-tab.js";
+const AUCTION_PKG = "0xd1783be854ef9a8eb02e66c642ee90d5da16595ae0356a368adaa2d584933f64";   // auction::house
+let routeTo = "", routeFrom = "";   // "Route to" (auction card) / a freight haul opens the Map with these filled
+import { mountSlots } from "./slots-tab.js";
+
+// The hub's own EVE-only slots table (slots v5 create_eve_table). Empty until v5 is published and the table is
+// opened: the tab then shows demo odds. ?house=0x… tries another table read-only.
+const MY_SLOTS_HOUSE = "";
+const SLOTS_V5_PKG = "";
+let slotsOpen = false;   // the slots egg: typing "slots" shows the tab for this visit only (never remembered)
+localStorage.removeItem("hub:slots");
+
+mountNeonHeader(document.getElementById("head"), {
+  name: "FRONTIER//NEXUS",
+  pulse: { on: onTicker, read: tickerPulse, recent: tickerRecent },   // the ring's pulse mode (5 quick clicks on its hub)
+  lines: [   // dry readouts under the title, typed out in turn; a function is read when its turn comes (empty = skipped)
+    () => { const n = efmapSystems(); return n ? `link stable · ${n.toLocaleString()} systems reported on EF-Map` : `link stable · ${(24026).toLocaleString()} systems indexed`; },   // EF-Map count once efmap.js has the API
+    () => { const t = tickerStats(); return t.started ? `${t.events.toLocaleString()} chain events since login` : "listening to the chain"; },
+    () => { const t = tickerStats(); return t.started ? `${t.kills} kill${t.kills === 1 ? "" : "s"} · ${t.jumps.toLocaleString()} jumps logged` : ""; },
+    () => { const m = tickerStats().move; return m ? `${m.name.toLowerCase()} ${m.pct >= 0 ? "+" : "−"}${Math.abs(m.pct).toFixed(1)}% this week${m.demo ? " (demo)" : ""}` : ""; },
+    "4 nodes online · fuel 62% (demo)",
+    () => `session ${new Date(performance.now()).toISOString().slice(11, 19)}`,
+    () => { const n = document.querySelectorAll("#notices .nt").length + (parseInt(document.querySelector("#notices [data-open]")?.textContent, 10) || 0);
+      return n ? `${n} notice${n === 1 ? "" : "s"} waiting` : "no alerts"; },
+  ],
+  wallet: '<span>0x7628…9f7b</span><button>Connect</button>',
+  // typing "slots" opens (or hides again) the hidden slots tab
+  words: { slots: () => { slotsOpen = !slotsOpen || cur !== "Slots"; cur = slotsOpen ? "Slots" : (cur === "Slots" ? "Storage" : cur); render(); } },
+});
+startFx({
+  palette: LOOK_PALETTE[LOOK],
+  dots: LOOK === "drifter" ? [[255, 112, 36], [196, 38, 12], [255, 214, 150]] : undefined,   // black-hole reds: orange, deep red, a rare hot gold (user 2026-12-07)
+  rings: false,   // no glyph rings (user 2026-12-03); the floating glyphs stay
+  wordEvery: 2, runeAlpha: 1.5,   // more of the drifting glyphs are whole words, a little brighter
+  embers: 44, sparks: 14, runes: 8,
+  words: ["KEEPER", "NODE", "GRID", "RELIC", "VOID"],   // drawn in KEEP script (fx.js)
+});
+
+const TABS = {
+  Storage: { html: `<div class="nx-panel"><h2>Armory slots <span class="n">Cycle 8 preview</span></h2><div id="c8armory"></div></div>
+    <div class="nx-panel" style="margin-top:14px"><h2>Vault requests <span class="n">Cycle 8 preview</span></h2><div id="c8desk"></div></div>
+    <div class="nx-panel" style="margin-top:14px"><h2>Vault activity <span class="n">Cycle 8 preview</span></h2><div id="c8activity"></div></div>` },
+  Assets: { html: `<div class="nx-panel"><h2>My assets <span class="n">Cycle 8 preview</span></h2><div id="c8assets"></div></div>
+    <div class="nx-panel" style="margin-top:14px"><h2>My ships <span class="n">Cycle 8 preview</span></h2><div id="c8ships"></div></div>
+    <div class="nx-panel" style="margin-top:14px"><h2>Who can touch my stuff <span class="n">Cycle 8 preview</span></h2><div id="c8access"></div></div>` },
+  Market: { html: `<div class="nx-panel"><h2>Shops <span class="n">Cycle 8 preview</span></h2><div id="c8shops"></div></div>
+    <div class="nx-panel" style="margin-top:14px"><h2>Buy orders <span class="n">Cycle 8 preview</span></h2><div id="c8buyorders"></div></div>
+    <div class="nx-panel" style="margin-top:14px"><h2>Market hall <span class="n">this structure · Cycle 8 preview</span></h2><div id="c8hall"></div></div>` },
+  Auction: { html: `<div class="nx-panel"><h2>All auctions <span class="n">every unit</span></h2><div id="all-auctions"></div></div>
+    <div class="nx-panel" style="margin-top:14px"><h2>Auctions <span class="n">Cycle 8 preview</span></h2><div id="c8auctions"></div></div>
+    <div class="nx-panel" style="margin-top:14px"><h2>Service lots <span class="n">hauls · escorts · handovers · Cycle 8 preview</span></h2><div id="c8service"></div></div>` },
+  Freight: { html: `<div class="nx-panel"><h2>Freight <span class="n">hauls via Pelusium</span></h2><div id="freight"></div></div>` },
+  Nodes: { html: `<div class="nx-panel"><h2>Network nodes <span class="n">by system</span></h2><div id="nodes"></div></div><div class="nx-panel"><h2>Power grids <span class="n">Cycle 8 preview</span></h2><div id="c8grid"></div></div>` },
+  Map: { html: `<div class="nx-panel"><h2>Map / route</h2><div id="starmap"></div></div>` },
+  "Toll gates": { own: true, html: `<div class="nx-panel"><h2>Toll gates</h2><div id="toll"></div></div>` },
+  Turrets: { html: `<div class="nx-panel"><h2>GUN.exe <span class="n">who your turrets shoot</span></h2><div id="turrets"></div></div>` },
+  Slots: { hidden: true, html: `<div class="nx-panel" id="slots"></div>` },
+  Bounties: { html: `<div class="nx-panel"><h2>Restitution index <span class="n">EVE on a pilot's head</span></h2><div id="bounties"></div></div>` },
+  Admin: { html: `<div class="nx-panel"><h2>Admin <span class="n">units · lists · panels</span></h2><div id="admin"></div></div>
+    <div class="nx-panel" style="margin-top:14px"><h2>Lists <span class="n">Cycle 8 preview</span></h2><div id="c8lists"></div></div>` },
+};
+let cur = "Storage";
+function renderTabs() {
+  const shown = visibleTabs("neon", Object.keys(TABS)), as = previewingAs("neon");
+  if (!shown.includes(cur) && cur !== "Admin") cur = shown[0] || "Map";   // the admin keeps the Admin view while previewing
+  document.getElementById("asbar").innerHTML = as === "Admins" ? "" : `<div class="ad-asbar">Previewing as <b>${as === "Everyone" ? "a visitor" : as.slice(0, -1).toLowerCase()}</b>: you see what they see. <button data-back>Back to admin view</button></div>`;
+  document.getElementById("tabs").innerHTML = Object.entries(TABS).filter(([k, v]) => shown.includes(k) && (!v.hidden || slotsOpen)).map(([k, v]) => `<button class="nx-tab ${k === cur ? "on" : ""} ${v.own ? "own" : ""}" data-k="${k}">${k}<span class="n">${countOf(k)}</span></button>`).join("");
+  lightSoon();
+}
+// Tab row, lit from the title's glow like the panels: the light sits where --jh-light puts it (the title's middle). Each tab
+// gets --tp = how close it is to the light (1 = right under it) and --lx = where the light falls across the tab, redone
+// as the row scrolls or the window resizes, so the glow follows the tabs across the screen.
+const tabsEl = document.getElementById("tabs");
+let tabsRaf = 0;
+function lightTabs() {
+  tabsRaf = 0;
+  const head = document.getElementById("head").getBoundingClientRect();
+  const lx = head.left + head.width * (parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--jh-light")) || 20) / 100;
+  const reach = Math.max(320, innerWidth * 0.55);
+  for (const b of tabsEl.children) {
+    const c = b.getBoundingClientRect(), mid = c.left + c.width / 2;
+    b.style.setProperty("--tp", Math.max(0, 1 - Math.abs(mid - lx) / reach).toFixed(3));
+    b.style.setProperty("--lx", `${Math.max(-60, Math.min(160, ((lx - c.left) / c.width) * 100)).toFixed(1)}%`);
+  }
+}
+const lightSoon = () => { if (!tabsRaf) tabsRaf = requestAnimationFrame(lightTabs); };
+tabsEl.addEventListener("scroll", lightSoon, { passive: true });
+addEventListener("resize", lightSoon);
+document.fonts?.ready.then(() => setTimeout(lightSoon, 50));   // the title moves once its font loads
+function render() {
+  renderTabs();
+  document.getElementById("view").innerHTML = TABS[cur].html;
+  if (cur === "Slots") mountSlots(document.getElementById("slots"), { house: new URLSearchParams(location.search).get("house") || MY_SLOTS_HOUSE, v5: SLOTS_V5_PKG });
+  if (cur === "Auction") mountAllAuctions(document.getElementById("all-auctions"), { pkg: AUCTION_PKG, onRoute: (sys) => { routeTo = sys; cur = "Map"; render(); } });
+  if (cur === "Auction") mountC8Auctions(document.getElementById("c8auctions"), { unit: new URLSearchParams(location.search).get("unit") || "", prefix: "nx" });
+  if (cur === "Auction") mountC8Service(document.getElementById("c8service"), { prefix: "nx" });
+  if (cur === "Market") mountC8Shops(document.getElementById("c8shops"), { prefix: "nx" });
+  if (cur === "Market") mountC8BuyOrders(document.getElementById("c8buyorders"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "" });
+  if (cur === "Market") mountC8Hall(document.getElementById("c8hall"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "" });
+  if (cur === "Admin") mountC8Lists(document.getElementById("c8lists"), { prefix: "nx" });
+  if (cur === "Storage") mountC8Armory(document.getElementById("c8armory"), { prefix: "nx" });
+  if (cur === "Storage") mountC8Desk(document.getElementById("c8desk"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "" });
+  if (cur === "Storage") mountC8Activity(document.getElementById("c8activity"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "", slots: armorySlots() });
+  if (cur === "Assets") mountC8Ships(document.getElementById("c8ships"), { prefix: "nx" });
+  if (cur === "Assets") mountC8Access(document.getElementById("c8access"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "" });
+  if (cur === "Assets") mountC8Assets(document.getElementById("c8assets"), { prefix: "nx", onMap: (sys) => { routeTo = sys; cur = "Map"; render(); } });
+  if (cur === "Admin") mountAdmin(document.getElementById("admin"), { prefix: "nx", hub: "neon", tabs: Object.keys(TABS).filter((k) => !TABS[k].hidden), onChange: renderTabs });
+  if (cur === "Freight") mountFreight(document.getElementById("freight"), { prefix: "nx", onRoute: (a, b) => { routeFrom = a; routeTo = b; cur = "Map"; render(); } });
+  if (cur === "Turrets") mountTurrets(document.getElementById("turrets"), { prefix: "nx", hub: "neon" });
+  if (cur === "Bounties") mountBounties(document.getElementById("bounties"), { prefix: "nx" });
+  if (cur === "Toll gates") mountToll(document.getElementById("toll"), { prefix: "nx" });
+  if (cur === "Nodes") mountNodes(document.getElementById("nodes"), { prefix: "nx", transfer: true });
+  if (cur === "Nodes") mountC8Grid(document.getElementById("c8grid"), { prefix: "nx" });
+  if (cur === "Map") { mountStarmap(document.getElementById("starmap"), { pins: myPins(), share: "efmap", from: routeFrom, to: routeTo, theme: { star: "185,178,196", hot: "240,223,180", route: "180,140,255", gate: "122,216,240", text: "#e4dccb", dim: "#7c7590", font: "12px 'IBM Plex Mono', monospace" } }); routeTo = routeFrom = ""; }
+}
+const PELUSIUM_PKG = "0x9d4e29989a49ba2e32384498ec0d146a230c3e7ca15d476c80adce42209ddb7e";   // Pelusium's live package (original id)
+mountTicker(document.getElementById("ticker"), { prefix: "nx", packages: [{ pkg: AUCTION_PKG, label: "Auctions" }, { pkg: PELUSIUM_PKG, label: "Pelusium" }],
+  onSystem: (id) => { routeTo = id; cur = "Map"; render(); } });
+mountNotices(document.getElementById("notices"), { prefix: "nx", onGo: (tab) => { cur = tab; render(); document.getElementById("tabs").scrollIntoView({ block: "nearest" }); } });
+document.getElementById("asbar").addEventListener("click", (e) => { if (e.target.closest("[data-back]")) { setPreview("neon", "Admins"); cur = "Admin"; render(); } });
+document.getElementById("tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) { cur = b.dataset.k; render(); } });
+render();
+addEventListener("tabcounts", renderTabs);   // panels report their numbers as they redraw
+loadCounts();
+</script>
+</body>
+</html>

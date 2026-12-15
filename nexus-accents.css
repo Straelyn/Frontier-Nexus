@@ -1,0 +1,44 @@
+/* NEXUS Drifter: one scheme, three lights (user + Mira Sol 2026-12-07: "not monotone").
+   cyan  = the frame: lines, glow, active tab, links (unchanged, from look.js)
+   amber = worth and counts: EVE amounts, prices, tab badges, primary buttons, the eyebrow
+   coral = look at this: ACT NOW, alerts, bad chips, kills
+   Only for the Drifter look and not in RGB mode, so violet / umber / the rainbow egg stay as they were. */
+html[data-look="drifter"] body.nx:not(.rgb) {
+  --amber: #f2b45c;
+  --amber-pale: #ffd9a0;
+  --coral: #ff8a72;
+  --bad: var(--coral);
+  --warn: var(--amber);
+}
+html[data-look="drifter"] body.nx:not(.rgb) .jh-eyebrow { color: var(--amber); }
+
+/* counts on the tabs */
+html[data-look="drifter"] body.nx:not(.rgb) .nx-tab .n { color: #f2b45c99; }
+html[data-look="drifter"] body.nx:not(.rgb) .nx-tab.on .n { color: var(--amber); }
+
+/* primary buttons: amber light on dark bronze */
+html[data-look="drifter"] body.nx:not(.rgb) button.primary { background: linear-gradient(180deg, #3a2a14, #1d150a); color: var(--amber-pale); border-color: #f2b45caa; }
+html[data-look="drifter"] body.nx:not(.rgb) button.primary:hover { background: linear-gradient(180deg, #4a3519, #261b0c); box-shadow: 0 0 12px #f2b45c33; }
+
+/* worth: prices, EVE amounts, values */
+html[data-look="drifter"] body.nx:not(.rgb) .aa-price,
+html[data-look="drifter"] body.nx:not(.rgb) td.num,
+html[data-look="drifter"] body.nx:not(.rgb) .nx-num,
+html[data-look="drifter"] body.nx:not(.rgb) .c8-val,
+html[data-look="drifter"] body.nx:not(.rgb) .c8as-worth b { color: var(--amber-pale); }
+
+/* look at this */
+html[data-look="drifter"] body.nx:not(.rgb) .nt-act { border-left-color: var(--coral); }
+html[data-look="drifter"] body.nx:not(.rgb) .nt-act .nt-tag { color: var(--coral); }
+html[data-look="drifter"] body.nx:not(.rgb) .nt-warn .nt-tag { color: var(--amber); }
+html[data-look="drifter"] body.nx:not(.rgb) .nt-text b { color: var(--amber-pale); }
+html[data-look="drifter"] body.nx:not(.rgb) .nd-alert { border-color: #ff8a7280; background: #ff8a7214; }
+html[data-look="drifter"] body.nx:not(.rgb) .aa-demo { color: var(--amber); }
+
+/* the big wheel: cyan outer rim stays; struts and thin rings amber, the hub a hot orange core with an ember ring */
+html[data-look="drifter"] body.nx:not(.rgb) .jh-ring {
+  --ring-warm: var(--amber);
+  --ring-hot: #ff7024;
+  --ring-ember: #e0401a;
+}
+html[data-look="drifter"] body.nx:not(.rgb) .jh-ring .jh-core { fill-opacity: 0.55; filter: drop-shadow(0 0 6px #ff7024) drop-shadow(0 0 14px #c4260c); }

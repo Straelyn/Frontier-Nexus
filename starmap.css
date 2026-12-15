@@ -1,0 +1,54 @@
+/* Map + route planner layout; colours come from the kit around it (inherit). */
+.sm-bar { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: end; margin-bottom: 12px; }
+.sm-bar label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; opacity: 0.85; }
+.sm-bar label.sm-chk { flex-direction: row; align-items: center; gap: 6px; padding-bottom: 8px; }
+.sm-bar .sm-from, .sm-bar .sm-to { width: 170px; }
+.sm-bar .sm-range { width: 80px; }
+.sm-body { display: grid; gap: 14px; }
+@media (min-width: 820px) { .sm-body { grid-template-columns: 1fr 260px; } }
+.sm-canvas { width: 100%; height: min(62vh, 560px); display: block; cursor: grab; touch-action: none;
+  background: radial-gradient(ellipse at 50% 50%, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.5)); border: 1px solid rgba(255, 255, 255, 0.08); }
+.sm-canvas:active { cursor: grabbing; }
+.sm-side { font-size: 13px; max-height: min(62vh, 560px); overflow: auto; }
+.sm-info { margin-bottom: 10px; line-height: 1.5; }
+.sm-dim { opacity: 0.6; font-size: 12px; }
+.sm-hops { margin: 0; padding-left: 22px; }
+.sm-hops li { padding: 3px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.sm-unit { display: flex; align-items: center; gap: 6px; }
+.sm-bar label.sm-wide { flex: 1 1 220px; }
+.sm-bar label.sm-wide input { width: 100%; }
+.sm-card { padding: 10px 12px; margin-bottom: 10px; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(0, 0, 0, 0.3); }
+.sm-cname { font-weight: 600; font-size: 15px; margin-bottom: 2px; }
+.sm-cbtns, .sm-copy, .sm-cname-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.sm-cname-row input { flex: 1; min-width: 0; }
+.sm-cbtns button, .sm-copy button, .sm-cname-row button, .sm-gform button { padding: 5px 9px; font-size: 12px; }
+.sm-copy { margin: 0 0 8px; }
+.sm-gatebox { margin-top: 12px; }
+.sm-gatebox summary { cursor: pointer; font-weight: 600; }
+.sm-gform { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 8px 0; }
+.sm-gform input, .sm-gform select { min-width: 0; font-size: 12px; padding: 5px 7px; }
+.sm-glist { margin: 0; padding-left: 16px; }
+.sm-glist li { padding: 3px 0; }
+.sm-gdel { padding: 0 6px !important; margin-left: 4px; font-size: 11px !important; }
+.sm-stage { position: relative; }
+.sm-vbtns { position: absolute; top: 8px; left: 8px; display: flex; flex-wrap: wrap; gap: 4px; }
+.sm-vbtns button { padding: 3px 8px; font-size: 11px; opacity: 0.8; }
+.sm-vbtns button:hover, .sm-vbtns button.on { opacity: 1; }
+.sm-vbtns button.on { outline: 1px solid currentColor; }
+.sm-copy[hidden], .sm-card[hidden] { display: none; }
+.sm-sendall { margin-left: 8px; padding: 2px 8px; font-size: 11px; }
+.sm-eftext { width: 100%; min-height: 54px; margin-top: 4px; font: 11px monospace; background: rgba(0,0,0,.35); color: inherit; border: 1px solid rgba(255,255,255,.2); }
+.sm-build-hop { color: rgb(242,207,128); }
+.seg { display: inline-flex; flex-wrap: wrap; }
+.seg > button { padding: 4px 9px; font-size: 12px; opacity: 0.7; margin-left: -1px; }
+.seg > button.on { opacity: 1; border-color: currentColor; position: relative; z-index: 1; }
+.sm-sugg { display: flex; flex-wrap: wrap; gap: 6px; margin: 4px 0 8px; }
+.sm-sugg[hidden] { display: none; }
+.sm-sugg button { padding: 3px 9px; font-size: 12px; }
+.sm-pinbox { margin: 8px 0; }
+.sm-pins { list-style: none; padding: 0; margin: 6px 0 0; display: grid; gap: 6px; }
+.sm-pins li { display: grid; gap: 2px; }
+.sm-share-names { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.sm-share-names button { padding: 2px 8px; font-size: 11px; }
+.sm-share-names .sm-codein { font-size: 11px; padding: 2px 6px; }
+.sm-share-names .sm-codenote { flex-basis: 100%; }

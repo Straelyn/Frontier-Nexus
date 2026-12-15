@@ -1,0 +1,200 @@
+/* Personal neon look v2 (the >_ / Jove relic skin of >_LEDGER, >_REPOSITORY, >_NODE//COMMAND) for the personal all-in-one.
+   Pale gold type, violet light, violet-black stone, thin wide letters. Scope: class "nx" on <body>. */
+@import url("https://fonts.googleapis.com/css2?family=Rajdhani:wght@500;600;700&family=IBM+Plex+Mono:wght@400;600&family=Share+Tech+Mono&display=swap");
+
+.nx {
+  --ink: #07050c;
+  --panel: #0d0a14;
+  --fg: #e4dccb;
+  --title: #f0dfb4;
+  --pale: #fff3d6;
+  --silver: #b9b2c4;
+  --dim: #7c7590;
+  --violet: #b48cff;
+  --violet-d: #4a3478;
+  --line: #c9b07a24;
+  --line-strong: #c9b07a4a;
+  --line-c: #c9b07a;
+  --good: #8fe0b8;
+  --warn: #e6c97a;
+  --bad: #ff7a9a;
+  --cyan: #7ad8f0;
+  --display: "Rajdhani", system-ui, sans-serif;
+  --data: "IBM Plex Mono", ui-monospace, monospace;
+  --term: "Share Tech Mono", monospace;
+  margin: 0; min-height: 100vh;
+  color: var(--fg); font: 15px/1.6 var(--data);
+  background: radial-gradient(ellipse 82% 88% at 50% 50%, transparent 55%, #000000c0 100%) fixed,
+    radial-gradient(ellipse 60% 40% at var(--jh-light, 30%) 0%, #241842 0%, transparent 70%) fixed, var(--ink);
+}
+.nx *, .nx *::before, .nx *::after { box-sizing: border-box; }
+.nx a { color: var(--violet); }
+.nx-wrap { position: relative; z-index: 2; max-width: 1080px; margin: 0 auto; padding: 16px; }
+
+/* ---------- header (neon-header.js builds it) ---------- */
+.jh { position: relative; margin: 0 0 18px; padding: 10px 0 16px; border-bottom: 1px solid #b48cff44; }
+.jh-row { position: relative; z-index: 1; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
+.jh-brand { flex: 1 1 auto; min-width: 0; }   /* auto: a long name pushes the wallet to the next line instead of under it */
+.jh-eyebrow { font: 500 12px/1 var(--display); letter-spacing: 0.4em; text-transform: uppercase; color: var(--violet); margin-bottom: 10px; }
+.jh-title { display: inline-block; position: relative; isolation: isolate; margin: 0; font: 600 clamp(30px, 6vw, 56px)/1 var(--display);
+  letter-spacing: 0.24em; color: var(--title); text-shadow: 0 0 18px #b48cff55, 0 0 2px #fff3d655; white-space: nowrap; }
+.jh-title.long { font-size: clamp(22px, 4.4vw, 46px); letter-spacing: 0.16em; }
+.jh-glow { position: absolute; z-index: -1; left: 50%; top: 50%; width: 150%; height: 420%; transform: translate(-50%, -50%); pointer-events: none;
+  background: radial-gradient(closest-side, #3a2766cc 0%, #241842aa 45%, transparent 100%); }
+.jh-typed { color: var(--violet); text-transform: lowercase; }
+.jh-cur-hit { display: inline-block; padding: 0.2em 0.1em; margin: -0.2em 0 -0.2em -0.14em; cursor: pointer; user-select: none; }
+.jh-cur { display: inline-block; width: 0.5em; height: 0.08em; vertical-align: -0.12em; background: var(--violet); box-shadow: 0 0 8px var(--violet);
+  animation: jh-blink 1.05s steps(1) infinite; }
+@keyframes jh-blink { 50% { opacity: 0; } }
+.jh-sub { margin-top: 10px; font: 13px/1.4 var(--term); color: var(--violet); letter-spacing: 0.04em; }
+.jh-wallet { position: relative; z-index: 2; flex: none; display: flex; gap: 10px; align-items: center; font: 12px var(--data); color: var(--silver); }
+.jh-ring { position: absolute; top: 0; right: 0; width: 230px; height: 230px; overflow: hidden; pointer-events: none; z-index: 0; opacity: 0.8; }
+.jh-ring svg { position: absolute; width: 460px; height: 460px; top: -230px; right: -230px; }
+.jh-hub-hit { position: absolute; top: 0; right: 0; width: 30px; height: 30px; z-index: 5; cursor: pointer; }
+
+/* ---------- tabs: plain lit tabs, wide letters ---------- */
+.nx-tabs { display: flex; gap: 6px; overflow-x: auto; padding: 2px 2px 10px; scrollbar-width: thin; scrollbar-color: #b48cff44 transparent; }
+.nx .nx-tab { flex: none; padding: 10px 14px; cursor: pointer; border-radius: 0;
+  background: radial-gradient(ellipse 140% 170% at var(--lx, 50%) 0%, rgb(180 140 255 / calc(var(--tp, 0.5) * 0.24)) 0%, transparent 72%), var(--panel);
+  border: 1px solid rgb(180 140 255 / calc(0.16 + var(--tp, 0.5) * 0.3)); border-top-color: rgb(200 170 255 / calc(0.22 + var(--tp, 0.5) * 0.6));
+  font: 600 14px/1 var(--display); letter-spacing: 0.2em; text-transform: uppercase; color: var(--silver);
+  clip-path: polygon(8px 0, 100% 0, 100% calc(100% - 8px), calc(100% - 8px) 100%, 0 100%, 0 8px); transition: color 0.15s; }
+.nx .nx-tab:hover { color: var(--title); border-color: #b48cffcc; }
+.nx .nx-tab.on { background: linear-gradient(180deg, #241a40, #140e24); color: var(--pale); border-color: #b48cffaa; box-shadow: 0 0 14px #b48cff33 inset; }
+.nx .nx-tab .n { font: 11px var(--data); letter-spacing: 0.04em; color: var(--dim); margin-left: 6px; }
+.nx .nx-tab.on .n { color: var(--violet); }
+/* the main tab row is lit from the title's glow: --tp (how close to the light) and --lx (where it falls), set in neon.html */
+
+/* ---------- panels: lit from the title's glow (--jh-light) ---------- */
+.nx-panel { position: relative; padding: 18px 20px; margin: 0 0 18px; border: 1px solid #c9b07a26;
+  background: radial-gradient(ellipse 55% 140% at var(--jh-light, 20%) 0%, #b48cff26 0%, transparent 70%), linear-gradient(180deg, #120e1cd8, #08060ee6);
+  box-shadow: 0 30px 70px #000d, inset 0 1px 0 #b48cff14; }
+.nx-panel::before { content: ""; position: absolute; left: 0; right: 0; top: -1px; height: 2px; pointer-events: none; filter: drop-shadow(0 0 4px var(--violet));
+  background: linear-gradient(90deg, transparent calc(var(--jh-light, 20%) - 34%), #b48cff88 calc(var(--jh-light, 20%) - 14%), #efe2ff var(--jh-light, 20%),
+    #b48cff88 calc(var(--jh-light, 20%) + 24%), #b48cff22 calc(var(--jh-light, 20%) + 56%), transparent calc(var(--jh-light, 20%) + 78%)); }
+.nx-panel h2 { margin: 0 0 12px; font: 600 15px/1.1 var(--display); letter-spacing: 0.22em; text-transform: uppercase; color: var(--title); display: flex; gap: 10px; align-items: baseline; }
+.nx-panel h2 .n { font: 12px var(--data); letter-spacing: 0.04em; text-transform: none; color: var(--dim); }
+.nx-label { font: 600 12px var(--display); letter-spacing: 0.18em; text-transform: uppercase; color: var(--violet); margin: 14px 0 6px; }
+
+/* ---------- buttons, inputs, tables, chips ---------- */
+.nx button { font: 600 13px/1 var(--display); letter-spacing: 0.2em; text-transform: uppercase; color: var(--title); cursor: pointer;
+  background: var(--panel); border: 1px solid #b48cff55; padding: 9px 14px; }
+.nx button:hover { color: var(--pale); border-color: #b48cffaa; box-shadow: 0 0 12px #b48cff33; }
+.nx button.primary { background: linear-gradient(180deg, #2e2050, #1a1230); color: var(--pale); border-color: #b48cffaa; }
+.nx button.primary:hover { background: linear-gradient(180deg, #3a2964, #20163c); }
+.nx input, .nx select { font: 14px var(--data); color: var(--fg); background: #0a0812; border: 1px solid #c9b07a33; padding: 8px 10px; }
+.nx input:focus, .nx select:focus { outline: 1px solid var(--violet); }
+.nx table { width: 100%; border-collapse: collapse; font: 13px var(--data); }
+.nx th { text-align: left; font: 600 11px var(--display); letter-spacing: 0.2em; text-transform: uppercase; color: var(--dim); padding: 6px 8px; border-bottom: 1px solid #c9b07a33; }
+.nx td { padding: 8px; border-bottom: 1px solid #c9b07a14; }
+.nx tr:hover td { background: #b48cff0c; }
+.nx td.num, .nx-num { color: var(--pale); text-align: right; }
+.nx-chip { display: inline-block; padding: 1px 8px; font: 12px var(--data); letter-spacing: 0.06em; border: 1px solid currentColor; background: #0a0812; }
+.nx-chip.good { color: var(--good); } .nx-chip.warn { color: var(--warn); } .nx-chip.bad { color: var(--bad); } .nx-chip.info { color: var(--violet); }
+.nx-row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.nx-split { display: grid; gap: 18px; }
+@media (min-width: 760px) { .nx-split { grid-template-columns: 1.618fr 1fr; } }
+.nx-foot { text-align: center; font: 12px var(--data); letter-spacing: 0.14em; color: #6e6884; padding: 18px 0 30px; }
+
+#sf2-fx { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 1; }
+
+/* ---------- RGB mode (body.rgb): every light in the room slowly turns through the rainbow ---------- */
+@property --rgb-h { syntax: "<number>"; inherits: true; initial-value: 0; }
+@keyframes nx-rgb-cycle { to { --rgb-h: 360; } }
+@keyframes nx-rgb-hue { to { filter: hue-rotate(360deg); } }
+body.nx.rgb { animation: nx-rgb-cycle 4s linear infinite; --violet: hsl(calc(var(--rgb-h) + 60) 80% 72%);
+  background: radial-gradient(ellipse 82% 88% at 50% 50%, transparent 55%, #000000c0 100%) fixed,
+    radial-gradient(ellipse 60% 40% at var(--jh-light, 30%) 0%, hsl(var(--rgb-h) 45% 18%) 0%, transparent 70%) fixed, var(--ink); }
+body.rgb .jh-ring, body.rgb #sf2-fx { animation: nx-rgb-hue 4s linear infinite; }
+body.rgb .jh { border-bottom-color: hsl(var(--rgb-h) 80% 65% / 0.35); }
+body.rgb .jh-title { color: hsl(var(--rgb-h) 70% 86%); text-shadow: 0 0 18px hsl(var(--rgb-h) 90% 65% / 0.5), 0 0 2px #fff8; }
+body.rgb .jh-glow { background: radial-gradient(closest-side, hsl(var(--rgb-h) 55% 30% / 0.8) 0%, hsl(var(--rgb-h) 45% 18% / 0.6) 45%, transparent 100%); }
+body.rgb .jh-cur { background: hsl(calc(var(--rgb-h) + 120) 90% 70%); box-shadow: 0 0 8px hsl(calc(var(--rgb-h) + 120) 90% 65%); }
+body.rgb .nx-panel { border-color: hsl(var(--rgb-h) 70% 60% / 0.3);
+  background: radial-gradient(ellipse 55% 140% at var(--jh-light, 20%) 0%, hsl(var(--rgb-h) 80% 65% / 0.14) 0%, transparent 70%), linear-gradient(180deg, #120e1cd8, #08060ee6); }
+body.rgb .nx-panel::before { background: linear-gradient(90deg, transparent calc(var(--jh-light, 20%) - 34%), hsl(var(--rgb-h) 80% 65% / 0.4) calc(var(--jh-light, 20%) - 14%),
+  hsl(var(--rgb-h) 90% 80% / 0.85) var(--jh-light, 20%), hsl(var(--rgb-h) 80% 65% / 0.4) calc(var(--jh-light, 20%) + 24%), transparent calc(var(--jh-light, 20%) + 78%)); }
+body.rgb .nx-panel h2, body.nx.rgb button { color: hsl(var(--rgb-h) 70% 84%); }
+body.nx.rgb button { border-color: hsl(var(--rgb-h) 80% 65% / 0.4); }
+body.nx.rgb button.primary, body.nx.rgb .nx-tab.on { background: linear-gradient(180deg, hsl(var(--rgb-h) 45% 22%), hsl(var(--rgb-h) 45% 11%));
+  border-color: hsl(var(--rgb-h) 80% 65% / 0.7); color: hsl(var(--rgb-h) 80% 90%); box-shadow: 0 0 14px hsl(var(--rgb-h) 90% 60% / 0.25) inset; }
+
+@media (prefers-reduced-motion: reduce) { .jh-cur { animation: none; } }
+
+/* ---------- inventory tiles, like the game's storage window ---------- */
+.nx-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 12px 8px; margin-top: 8px; }
+.nx-tile { display: flex; flex-direction: column; align-items: center; gap: 5px; padding: 4px 2px; cursor: pointer; user-select: none; }
+.nx-tile .img { position: relative; width: 64px; height: 64px; overflow: hidden; border: 1px solid #c9b07a33;
+  background: radial-gradient(circle at 50% 35%, #4a347833, #000000a0); transition: border-color 0.12s, box-shadow 0.12s; }
+.nx-tile .img img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.nx-tile .qty { position: absolute; right: 3px; bottom: 1px; font: 600 11px var(--data); color: var(--pale); text-shadow: 0 0 3px #000, 0 1px 2px #000; }
+.nx-tile .name { max-width: 78px; font: 11px/1.25 var(--data); text-align: center; color: var(--fg);
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.nx-tile:hover .img { border-color: var(--violet); box-shadow: 0 0 12px #b48cff40; }
+
+/* hidden slots tab (typed "slots") */
+.nx .sl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px; }
+.nx .sl-table { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.nx .sl-body { display: grid; gap: 16px; margin-top: 12px; }
+@media (min-width: 820px) { .nx .sl-body { grid-template-columns: 1fr 300px; } }
+.nx .sl-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.nx .sl-reel { display: block; width: 100%; aspect-ratio: 1 / 1.15; background: linear-gradient(180deg, rgba(180, 140, 255, 0.06), rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.45) 55%, rgba(180, 140, 255, 0.06));
+  border: 1px solid rgba(180, 140, 255, 0.35); clip-path: polygon(10px 0, 100% 0, 100% calc(100% - 10px), calc(100% - 10px) 100%, 0 100%, 0 10px); }
+.nx .sl-reel.lit { border-color: #e5a93b; box-shadow: inset 0 0 30px rgba(229, 169, 59, 0.35); }
+.nx .sl-mini { width: 20px; height: 20px; vertical-align: middle; margin-right: 2px; }
+.nx .sl-out { margin: 12px 0; font-family: "IBM Plex Mono", monospace; color: #b48cff; letter-spacing: 0.04em; }
+.nx .sl-row { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; margin-top: 10px; }
+.nx .sl-row label { display: flex; flex-direction: column; gap: 4px; font-size: 12px; }
+.nx .sl-unit { display: flex; align-items: center; gap: 6px; }
+.nx .sl-stake { width: 110px; }
+.nx .sl-quick { display: flex; gap: 6px; flex-wrap: wrap; }
+.nx .sl-quick button { padding: 5px 9px; font-size: 12px; }
+.nx .sl-spin { min-width: 140px; font-size: 16px; }
+.nx .sl-dim { opacity: 0.6; font-size: 12px; }
+.nx .sl-note { margin-top: 10px; }
+.nx .sl-label { font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; opacity: 0.7; margin: 4px 0 6px; }
+.nx .sl-pay { width: 100%; margin-bottom: 14px; }
+.nx .sl-pay td { padding: 4px 6px; }
+.nx .sl-sym { white-space: nowrap; }
+.nx .sl-recent { margin: 0; padding-left: 20px; font-size: 13px; }
+.nx .sl-recent li { padding: 3px 0; border-bottom: 1px solid rgba(255, 255, 255, 0.06); }
+.nx .sl-recent li.sl-dim { list-style: none; margin-left: -20px; }
+.jh-sub .jh-caret { animation: jh-blink 1s steps(1) infinite; }
+.jh-sub { min-height: 1.4em; }
+/* Look switch in the footer (look.js) */
+.nx-look button { font: inherit; letter-spacing: inherit; background: none; border: 1px solid transparent; color: inherit; padding: 1px 6px; margin-left: 6px; cursor: pointer; }
+.nx-look button.on { color: var(--violet); border-color: var(--violet); }
+
+/* Ring eggs (neon-header.js). Gyroscope: grab and fling the ring; a hard fling overloads the page for a moment.
+   Pulse mode: a radar sweep and a blip per new chain event. Hard steps only, no fades. */
+body.jh-grabbing, body.jh-grabbing * { cursor: grabbing !important; user-select: none; }
+.jh-radar { display: none; }
+.jh-ring.pulse .jh-radar { display: inline; }
+.jh-ring.pulse .o, .jh-ring.pulse .i { opacity: 0.45; }
+.jh-sweep { stroke: var(--violet); stroke-opacity: 0.55; stroke-width: 2; }
+.jh-blip { stroke: none; fill: var(--line-c); }
+.jh-blip.kill { fill: var(--bad); }
+.jh-blip.jump { fill: var(--violet); }
+.jh-blip.rift { fill: var(--warn); }   /* amber: not to be mistaken for the pale background lights */
+.jh-blip.other { fill-opacity: 0.55; }
+.jh-blip.other.dim, .jh-blip.other.old { fill-opacity: 0.2; }
+.jh-blip.dim { fill-opacity: 0.4; }
+.jh-pulse-read { position: absolute; right: 6px; bottom: 4px; z-index: 2; display: flex; gap: 14px; font: 11px/1 var(--term); color: var(--silver); white-space: nowrap; pointer-events: none; }
+.jh-pulse-read[hidden] { display: none; }
+.jh-pulse-read i { font-style: normal; }
+.jh-pulse-read .kill, .jh-pulse-read .bad { color: var(--bad); }
+.jh-pulse-read .jump { color: var(--violet); }
+.jh-pulse-read .rift { color: var(--warn); }
+@keyframes jh-glitch {   /* dark frames only: colour shifts and dips, never brighter than the page (no white flash) */
+  0% { filter: none; text-shadow: none; }
+  15% { filter: hue-rotate(60deg) brightness(0.85); text-shadow: 2px 0 var(--bad), -2px 0 var(--cyan); }
+  30% { filter: hue-rotate(160deg) saturate(1.6) brightness(0.7); text-shadow: -3px 0 var(--bad), 3px 0 var(--cyan); }
+  45% { filter: brightness(0.45); text-shadow: 1px 0 var(--bad), -1px 0 var(--cyan); }
+  60% { filter: hue-rotate(-80deg) saturate(1.4) brightness(0.8); text-shadow: -2px 1px var(--bad), 2px -1px var(--cyan); }
+  75% { filter: brightness(0.55); text-shadow: none; }
+  90% { filter: hue-rotate(30deg) brightness(0.9); text-shadow: 1px 0 var(--cyan); }
+  100% { filter: none; text-shadow: none; }
+}
+
+body.jh-overload .nx-panel, body.jh-overload .jh-row, body.jh-overload #tabs, body.jh-overload .jh-ring { animation: jh-glitch 0.9s steps(1, end) 1; }
+.jh-blip.old { fill-opacity: 0.22; }
