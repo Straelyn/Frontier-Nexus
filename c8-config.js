@@ -87,5 +87,5 @@ export const C8 = {
   liveReady,
   ...ENVS[env],
   // Our own C8 package (our market package). Empty until published; the hub shows demo data. One per CCP env.
-  ours: { market: ({ live: "", ptu: "", test: "" })[env] },
+  ours: { market: ({ live: "0xdbae474de03a1a6e5594c02da1dc9180ffe566a0c2ecc5df6372cf06f5dc0e9a", ptu: "", test: "" })[env] },   // live published 2026-12-15, tx 3YzKswbM…GNXw
 };
