@@ -3,13 +3,13 @@
 // wallet. The last wallet you used is remembered and reconnected quietly next time.
 // Rules: no dropdowns or popups: picking a wallet is a row of buttons in the header.
 // Usage: mountWallet(el, { prefix }); walletAddress(); onWallet(fn) (called on connect and disconnect)
-import { c8Pilot } from "./c8-read.js?v=206107f2";
+import { c8Pilot } from "./c8-read.js?v=390b5477";
 
 const KEY = "hub:wallet";
 const S = { wallets: [], wallet: null, acct: null, name: "", picking: false, msg: "" };
 const subs = new Set();
 let P = null;   // the wallet-standard bundle shared with the Freight tab, loaded on first use
-const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=206107f2"));
+const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=390b5477"));
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const short = (a) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "");
 
@@ -20,6 +20,10 @@ function log(t) { const l = [...logs(), `${new Date().toLocaleTimeString([], { h
 // ?wallettest: a box at the bottom that lists the game's wallets WITHOUT connecting, then connects only when asked,
 // pausing 2 s after each step so the step is saved even if the window freezes right after.
 const TEST = (() => { try { return new URLSearchParams(location.search).has("wallettest") || /wallet-test\.html$/.test(location.pathname); } catch { return false; } })();
+// In the game, the dApp tab is a frame on CCP's base dApp, and the game's wallet freezes the window (grey) when a page
+// in that frame asks it to connect (seen 2026-12-17, every way of asking). So in game the hub never asks; the test page still can.
+const IN_GAME = (() => { try { return window.top !== window && (/evefrontier\.com/.test(document.referrer) || new URLSearchParams(location.search).has("itemId")); } catch { return true; } })();
+const GAME_NOTE = "In the game, the wallet freezes this window when a dApp asks it to connect (a game bug). Your ship still shows on the Assets tab. To connect, open this hub in a normal browser with EVE Vault.";
 const pause = () => (TEST ? new Promise((ok) => setTimeout(ok, 2000)) : Promise.resolve());
 let testBox = null, testExtra = "";
 function testDraw() {
@@ -51,7 +55,7 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
         : `<span>No wallet found. Open the hub in the game, or install EVE Vault.</span><button data-w-cancel>OK</button>`;
     } else {
       const l = logs(), done = /connected as|disconnected/.test(l[l.length - 1] || "");
-      el.innerHTML = `${S.msg ? `<span>${esc(S.msg)}</span>` : ""}${!S.msg && l.length && !done ? `<details class="w-log"><summary>Last connect stopped: ${esc(l[l.length - 1])}</summary><pre style="white-space:pre-wrap;font-size:11px;max-width:420px">${esc(l.join("\n"))}</pre></details>` : ""}<button data-w-on>Connect</button>`;
+      el.innerHTML = `${S.msg ? `<span style="max-width:360px;white-space:normal;line-height:1.35">${esc(S.msg)}</span>` : ""}${!S.msg && l.length && !done && (!IN_GAME || TEST) ? `<details class="w-log"><summary>Last connect stopped: ${esc(l[l.length - 1])}</summary><pre style="white-space:pre-wrap;font-size:11px;max-width:420px">${esc(l.join("\n"))}</pre></details>` : ""}<button data-w-on>Connect</button>`;
     }
   }
   async function find() {
@@ -83,6 +87,7 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
   el.addEventListener("click", async (e) => {
     const b = e.target.closest("button");
     if (!b) return;
+    if (b.dataset.wOn != null && IN_GAME && !TEST) { S.msg = GAME_NOTE; return draw(); }
     if (b.dataset.wOn != null) { localStorage.removeItem(LOG); S.picking = true; S.msg = ""; try { await find(); } catch (err) { log(`error: ${err.message || err}`); S.picking = false; S.msg = String(err.message || err); return draw(); } draw(); if (S.wallets.length === 1) use(S.wallets[0]); }
     else if (b.dataset.wPick != null) use(S.wallets[+b.dataset.wPick]);
     else if (b.dataset.wCancel != null) { S.picking = false; draw(); }
@@ -126,5 +131,5 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
   }
   // quiet reconnect to the wallet used last time (no prompt; if the wallet wants one, the pilot presses Connect)
   const last = localStorage.getItem(KEY);
-  if (last && !S.acct) find().then(() => { const w = S.wallets.find((x) => x.name === last); if (w) use(w, true); }).catch(() => {});
+  if (last && !S.acct && !IN_GAME) find().then(() => { const w = S.wallets.find((x) => x.name === last); if (w) use(w, true); }).catch(() => {});
 }

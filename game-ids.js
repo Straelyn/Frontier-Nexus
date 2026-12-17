@@ -59,3 +59,11 @@ export function gameObjectId(registryId, worldPkg, gameId, tenant = "stillness")
   const tag = structTag("0x2", "derived_object", "DerivedObjectKey", [structTag(worldPkg, "in_game_id", "TenantItemId")]);
   return `0x${hex(blake2b256(Uint8Array.from([0xf0, ...addr(registryId), ...u64(key.length), ...key, ...tag])))}`;
 }
+
+/** Cycle 8: an entity's object id from its in-game id (core object_registry, key EntityKey { id, tenant }),
+ *  as CCP's dapp-kit getObjectId does. corePkg = the core package's ORIGINAL id (type origin). */
+export function c8GameObjectId(registryId, corePkg, gameId, tenant = "stillness") {
+  const key = [...u64(gameId), ...str(tenant)];
+  const tag = structTag("0x2", "derived_object", "DerivedObjectKey", [structTag(corePkg, "entity_key", "EntityKey")]);
+  return `0x${hex(blake2b256(Uint8Array.from([0xf0, ...addr(registryId), ...u64(key.length), ...key, ...tag])))}`;
+}

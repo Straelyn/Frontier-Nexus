@@ -4,14 +4,16 @@
 // Reads the chain for a connected wallet; demo ships otherwise.
 // Usage: mountC8Ships(el, { prefix, wallet, onSystem })
 
-import { DEMO, emptyPanel } from "./demo.js?v=206107f2";
-import { c8Pilot, c8Owned, c8Entity, c8Fit, c8Killmails } from "./c8-read.js?v=206107f2";
-import { assets, itemName, hasThrusters } from "./c8-assets.js?v=206107f2";
-import * as LL from "./longlist.js?v=206107f2";
+import { DEMO, emptyPanel } from "./demo.js?v=390b5477";
+import { c8Pilot, c8Owned, c8Entity, c8Fit, c8Killmails } from "./c8-read.js?v=390b5477";
+import { c8GameObjectId } from "./game-ids.js?v=390b5477";
+import { C8 } from "./c8-config.js?v=390b5477";
+import { assets, itemName, hasThrusters } from "./c8-assets.js?v=390b5477";
+import * as LL from "./longlist.js?v=390b5477";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let ICONS = new Set();
-const icons = fetch("data/icons.json?v=206107f2").then((r) => r.json()).then((i) => { ICONS = new Set(i); }).catch(() => {});
+const icons = fetch("data/icons.json?v=390b5477").then((r) => r.json()).then((i) => { ICONS = new Set(i); }).catch(() => {});
 const icon = (t) => (ICONS.has(Number(t)) ? `<img src="icons/${t}.png" alt="" draggable="false">` : `<span class="aa-noimg">?</span>`);
 const mw = (n) => `${(+n).toLocaleString(undefined, { maximumFractionDigits: 2 })} MW`;
 const ago = (ms) => { const h = (Date.now() - ms) / 36e5; return h < 1 ? "just now" : h < 24 ? `${Math.floor(h)}h ago` : `${Math.floor(h / 24)}d ago`; };
@@ -40,23 +42,33 @@ function demoShips() {
   };
 }
 
+/** One creation as a ship card; ships only (thrusters fitted) unless any is set. */
+async function shipCard(id, any = false) {
+  const [e, fit] = await Promise.all([c8Entity(id), c8Fit(id)]);
+  if (!e || (!any && !hasThrusters(fit?.modules))) return null;
+  const g = e.grid || { modules: [], generators: [], bays: [] };
+  const draw = new Map(g.modules.map((x) => [String(x.id), x]));
+  return { id: e.id, name: e.name || `ship ${e.key}`, where: "",
+    modules: e.modules.map((x) => ({ typeId: x.typeId, name: x.name, needMw: draw.get(String(x.component))?.needMw ?? 0, on: draw.get(String(x.component))?.on })),
+    generators: g.generators.map((x) => ({ name: `generator ${x.id}`, maxMw: x.maxMw, on: x.on })),
+    bays: g.bays.map((b) => ({ fuelType: b.fuelType, fuel: b.fuel, capacity: b.capacity, on: b.on })),
+    holds: e.inventories.map((i, k) => ({ name: i.name || `hold ${k + 1}`, used: i.used, capacity: i.capacity, items: [] })) };
+}
+
 async function readShips(wallet) {
   const pilot = await c8Pilot(wallet);
   if (!pilot) return null;
   const owned = await c8Owned(pilot.id);
-  const ships = [];
-  for (const o of owned) {
-    const [e, fit] = await Promise.all([c8Entity(o.id), c8Fit(o.id)]);
-    if (!e || !hasThrusters(fit?.modules)) continue;
-    const g = e.grid || { modules: [], generators: [], bays: [] };
-    const draw = new Map(g.modules.map((x) => [String(x.id), x]));
-    ships.push({ id: e.id, name: e.name || `ship ${e.key}`, where: "",
-      modules: e.modules.map((x) => ({ typeId: x.typeId, name: x.name, needMw: draw.get(String(x.component))?.needMw ?? 0, on: draw.get(String(x.component))?.on })),
-      generators: g.generators.map((x) => ({ name: `generator ${x.id}`, maxMw: x.maxMw, on: x.on })),
-      bays: g.bays.map((b) => ({ fuelType: b.fuelType, fuel: b.fuel, capacity: b.capacity, on: b.on })),
-      holds: e.inventories.map((i, k) => ({ name: i.name || `hold ${k + 1}`, used: i.used, capacity: i.capacity, items: [] })) });
-  }
+  const ships = (await Promise.all(owned.map((o) => shipCard(o.id)))).filter(Boolean);
   return { pilot: pilot.name, ships, kills: await c8Killmails(pilot.key).catch(() => []) };
+}
+
+/** In the game, the dApp tab's link carries the assembly's in-game id (?itemId=…&tenant=…): read that one, no wallet. */
+async function readFromGame() {
+  const q = new URLSearchParams(location.search), item = q.get("itemId");
+  if (!item || !/^\d+$/.test(item)) return null;
+  const s = await shipCard(c8GameObjectId(C8.shared.objectRegistry, C8.packages.core, BigInt(item), q.get("tenant") || "stillness"), true);
+  return s ? { pilot: "", ships: [s], kills: [], fromGame: true } : null;
 }
 
 export async function mountC8Ships(el, { prefix: p, wallet = "", onSystem } = {}) {
@@ -65,6 +77,7 @@ export async function mountC8Ships(el, { prefix: p, wallet = "", onSystem } = {}
   await Promise.all([assets, icons]);
   let data = null;
   try { if (wallet) data = await readShips(wallet); } catch { data = null; }
+  if (!data?.ships.length) try { data = (await readFromGame()) || data; } catch { /* keep what we have */ }
   if (!data?.ships.length && !DEMO) return emptyPanel(el, wallet ? "No ships found for this wallet on the Cycle 8 chain." : "Connect your wallet (top right) to see your ships.");
   if (!data?.ships.length) { data = demoShips(); data.kills = LL.many(data.kills, 15, (k, i) => ({ ...k, ts: k.ts - i * 864e5, other: i ? `${k.other} ${i}` : k.other }));
     data.ships = LL.many(data.ships, 8, (x, i) => ({ ...x, id: `${x.id}-${i}`, name: i ? `${x.name} ${i}` : x.name })); }
@@ -75,7 +88,7 @@ export async function mountC8Ships(el, { prefix: p, wallet = "", onSystem } = {}
     const need = s.modules.filter((m) => m.on !== false).reduce((a, m) => a + m.needMw, 0), max = s.generators.filter((g) => g.on).reduce((a, g) => a + g.maxMw, 0);
     const offNeed = s.modules.filter((m) => m.on === false).reduce((a, m) => a + m.needMw, 0);
     const won = data.kills.filter((k) => k.won).length, lost = data.kills.length - won;
-    el.innerHTML = `<div class="c8"><div class="c8-head"><span class="tk-tag tk-c8">C8</span> ${data.demo ? `<span class="aa-demo">DEMO</span> ` : ""}Your ships: anything you own with thrusters on it.</div>
+    el.innerHTML = `<div class="c8"><div class="c8-head"><span class="tk-tag tk-c8">C8</span> ${data.demo ? `<span class="aa-demo">DEMO</span> ` : ""}${data.fromGame ? "The assembly this dApp was opened from, read straight from the chain (no wallet needed)." : "Your ships: anything you own with thrusters on it."}</div>
       ${LL.picker(`ship:${p}:pick`, data.ships.map((x) => ({ id: x.id, html: `${x.hull ? icon(x.hull) : ""} ${esc(x.name)}`, text: `${x.name} ${x.hull ? itemName(x.hull) : ""} ${x.where}` })), s.id, { placeholder: "Find a ship" })}
       <div class="c8s">
         <div class="c8s-top">${s.hull ? `<span class="c8s-hull">${icon(s.hull)}</span>` : ""}<div><div class="c8s-name">${esc(s.name)}</div>
@@ -89,11 +102,11 @@ export async function mountC8Ships(el, { prefix: p, wallet = "", onSystem } = {}
             ${s.bays.map((b) => `<div style="margin-top:8px">Fuel: ${Math.round(b.fuel).toLocaleString()} / ${Math.round(b.capacity).toLocaleString()} ${b.fuelType ? esc(itemName(b.fuelType)) : ""} ${bar(b.fuel, b.capacity, b.fuel / b.capacity < 0.15 ? "over" : b.fuel / b.capacity < 0.3 ? "tight" : "")}</div>`).join("") || `<div class="aa-dim">No fuel bay.</div>`}
             <h4 style="margin-top:12px">Holds</h4>${LL.box(s.holds.map((h) => `<div>${esc(h.name)}: ${h.used.toLocaleString()} / ${h.capacity.toLocaleString()} m³ ${bar(h.used, h.capacity, h.used / h.capacity > 0.9 ? "tight" : "")}</div>
               ${h.items.length ? `<div class="aa-dim">${h.items.map(([t, n]) => `${n.toLocaleString()} ${esc(itemName(t))}`).join(" · ")}</div>` : ""}`).join(""))}</div>
-          <div class="c8s-box"><h4>Recent kills and losses <span class="aa-dim">${esc(data.pilot)}: ${won} won, ${lost} lost</span></h4>
+          ${data.fromGame ? "" : `<div class="c8s-box"><h4>Recent kills and losses <span class="aa-dim">${esc(data.pilot)}: ${won} won, ${lost} lost</span></h4>
             ${LL.list(`ship:${p}:kills`, data.kills, { step: 10, empty: "No killmails yet.", textOf: (k) => `${k.won ? "kill" : "loss"} ${k.other} ${k.where} ${k.loss}`, placeholder: "Find a pilot or system", row: (k) => `<div class="c8-line"><span class="${p}-chip ${k.won ? "good" : "bad"}">${k.won ? "kill" : "loss"}</span>
               ${k.won ? `destroyed ${esc(k.other)}'s ${k.loss === "STRUCTURE" ? "structure" : "ship"}` : `lost a ${k.loss === "STRUCTURE" ? "structure" : "ship"} to ${esc(k.other)}`}
               <button class="c8-link" data-sys="${esc(k.sys)}">${esc(k.where || `system ${k.sys}`)}</button><span class="aa-dim">${ago(k.ts)}</span></div>` })}
-            <div class="aa-dim" style="margin-top:6px">Killmails record the pilot, not the ship, so this is ${esc(data.pilot)}'s record across every ship.</div></div>
+            <div class="aa-dim" style="margin-top:6px">Killmails record the pilot, not the ship, so this is ${esc(data.pilot)}'s record across every ship.</div></div>`}
         </div></div></div>`;
   }
   LL.bind(el, () => render());
