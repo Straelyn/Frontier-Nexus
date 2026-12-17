@@ -6,10 +6,10 @@
 // game ids, so the pilot's chain id is derived from the world's ObjectRegistry (game-ids.js).
 // Usage: mountTicker(el, { prefix: "sf2" | "nx", packages: [{ pkg, label }], onSystem(id) })
 
-import { DEMO, emptyPanel } from "./demo.js?v=ef736e09";
-import { gameObjectId } from "./game-ids.js?v=ef736e09";
-import { C8 } from "./c8-config.js?v=ef736e09";
-import { allPrices, priceMoves } from "./prices.js?v=ef736e09";
+import { DEMO, emptyPanel } from "./demo.js?v=206107f2";
+import { gameObjectId } from "./game-ids.js?v=206107f2";
+import { C8 } from "./c8-config.js?v=206107f2";
+import { allPrices, priceMoves } from "./prices.js?v=206107f2";
 
 const GQL = "https://graphql.testnet.sui.io/graphql";
 const WORLD = "0x7be18d6294e533bedd9a5d70a96ce8d9d4b87a7c74188ba65d3fe966bbed9d92";
@@ -156,7 +156,7 @@ function mergeC8(evs) {
 // ---- names (cached for the page) ----
 const objs = new Map();      // object id -> { name, typeId, kind } | null, or a pending Promise
 let registry = null;
-const items = fetch("data/items.json?v=ef736e09").then((r) => r.json()).catch(() => ({}));
+const items = fetch("data/items.json?v=206107f2").then((r) => r.json()).catch(() => ({}));
 let ITEMS = {};
 items.then((x) => (ITEMS = x));
 async function loadObjects(ids) {
@@ -302,7 +302,7 @@ function mergeItems(evs) {
 const prices = { moves: [], demo: false };
 async function loadPrices() {
   let sales = await allPrices().catch(() => []), demo = false;
-  if (!priceMoves(sales).length && DEMO) { sales = (await import("./c8-assets.js?v=ef736e09")).demoSales(); demo = true; }
+  if (!priceMoves(sales).length && DEMO) { sales = (await import("./c8-assets.js?v=206107f2")).demoSales(); demo = true; }
   ITEMS = Object.keys(ITEMS).length ? ITEMS : await items;
   Object.assign(prices, { moves: priceMoves(sales).slice(0, 8), demo });
   feed.subs.forEach((f) => f());

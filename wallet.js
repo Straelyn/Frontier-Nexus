@@ -3,13 +3,13 @@
 // wallet. The last wallet you used is remembered and reconnected quietly next time.
 // Rules: no dropdowns or popups: picking a wallet is a row of buttons in the header.
 // Usage: mountWallet(el, { prefix }); walletAddress(); onWallet(fn) (called on connect and disconnect)
-import { c8Pilot } from "./c8-read.js?v=ef736e09";
+import { c8Pilot } from "./c8-read.js?v=206107f2";
 
 const KEY = "hub:wallet";
 const S = { wallets: [], wallet: null, acct: null, name: "", picking: false, msg: "" };
 const subs = new Set();
 let P = null;   // the wallet-standard bundle shared with the Freight tab, loaded on first use
-const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=ef736e09"));
+const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=206107f2"));
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const short = (a) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "");
 
@@ -30,6 +30,13 @@ const timeout = (p, ms, what) => Promise.race([p, new Promise((_, no) => setTime
 
 addEventListener("error", (e) => { if (logs().length) log(`page error: ${e.message}`); });
 addEventListener("unhandledrejection", (e) => { if (logs().length) log(`page error: ${e.reason?.message || e.reason}`); });
+
+if (TEST) {   // does the page get replaced or hidden during a connect?
+  addEventListener("pagehide", () => log("page is being closed or replaced"));
+  addEventListener("beforeunload", () => log("page is about to unload"));
+  document.addEventListener("visibilitychange", () => log(`page ${document.visibilityState}`));
+  addEventListener("blur", () => log("window lost focus"));
+}
 
 export const walletAddress = () => S.acct?.address || "";
 export const onWallet = (fn) => { subs.add(fn); return () => subs.delete(fn); };
@@ -97,7 +104,8 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
       const t = e.target.closest("[data-t]")?.dataset.t;
       if (t === "list") {
         try { await find(); } catch (err) { log(`error: ${err.message || err}`); }
-        testExtra = `wallets offered to this page: ${S.wallets.length}\n` + S.wallets.map((w) => `- ${w.name} v${w.version}\n  chains: ${(w.chains || []).join(", ")}\n  features: ${Object.keys(w.features).join(", ")}\n  accounts already shared: ${(w.accounts || []).length}`).join("\n");
+        let top = "unknown"; try { top = window.top === window ? "no (top window)" : `yes, inside ${document.referrer || "a frame"}`; } catch { top = "yes (cross-site frame)"; }
+        testExtra = `in a frame: ${top}\nwallets offered to this page: ${S.wallets.length}\n` + S.wallets.map((w) => `- ${w.name} v${w.version}\n  chains: ${(w.chains || []).join(", ")}\n  features: ${Object.keys(w.features).join(", ")}\n  accounts already shared: ${(w.accounts || []).length}`).join("\n");
         testDraw();
       } else if (t === "silent") {
         if (!S.wallets.length) { testExtra += "\n(press 1 first)"; return testDraw(); }

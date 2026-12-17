@@ -5,18 +5,18 @@
 // real builders (c8-tx.js). "Preview as" switches member / auditor / owner in the demo.
 // Usage: mountC8Desk(el, { prefix, unit })
 
-import { DEMO, emptyPanel } from "./demo.js?v=ef736e09";
-import { C8 } from "./c8-config.js?v=ef736e09";
-import { c8Desks, c8EntityName, c8Pilot } from "./c8-read.js?v=ef736e09";
-import * as TX from "./c8-tx.js?v=ef736e09";
-import { seg, segs } from "./seg.js?v=ef736e09";
-import * as LL from "./longlist.js?v=ef736e09";
-import { armorySlots, listChoices } from "./c8-panels.js?v=ef736e09";
+import { DEMO, emptyPanel } from "./demo.js?v=206107f2";
+import { C8 } from "./c8-config.js?v=206107f2";
+import { c8Desks, c8EntityName, c8Pilot } from "./c8-read.js?v=206107f2";
+import * as TX from "./c8-tx.js?v=206107f2";
+import { seg, segs } from "./seg.js?v=206107f2";
+import * as LL from "./longlist.js?v=206107f2";
+import { armorySlots, listChoices } from "./c8-panels.js?v=206107f2";
 
 const DAY = 864e5;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let NAMES = {}, ICONS = new Set();
-const assets = Promise.all([fetch("data/items.json?v=ef736e09").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=ef736e09").then((r) => r.json()).catch(() => [])])
+const assets = Promise.all([fetch("data/items.json?v=206107f2").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=206107f2").then((r) => r.json()).catch(() => [])])
   .then(([n, i]) => { NAMES = n; ICONS = new Set(i); });
 const itemName = (t) => NAMES[String(t)] || `Item ${t}`;
 const icon = (t) => (ICONS.has(Number(t)) ? `<img src="icons/${t}.png" alt="" draggable="false">` : `<span class="aa-noimg">?</span>`);

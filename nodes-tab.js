@@ -6,7 +6,7 @@
 // fuel); names edited in place + Save names / Undo; per system Select system; per node fold, Select base,
 // Online/Offline; per structure Online/Offline. Mockup: the real hub signs these with the wallet.
 // Usage: mountNodes(el, { prefix: "sf2" | "nx", transfer: true|false })
-import { DEMO, emptyPanel } from "./demo.js?v=ef736e09";
+import { DEMO, emptyPanel } from "./demo.js?v=206107f2";
 
 const MOCK = () => [
   { node: { name: "GH3|O50 > HL7 / DT2", fuel: 495, h: 140, on: true }, items: [["Heavy Catapult", "GH3|O50 > VQ1|E70", true], ["Heavy Catapult", "GH3|O50 > XP9|O60", true]] },

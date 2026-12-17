@@ -8,9 +8,9 @@
 // Mock data in memory; buttons say what the real hub would sign.
 // Usage: mountBounties(el, { prefix })
 
-import { DEMO, emptyPanel } from "./demo.js?v=ef736e09";
-import * as LL from "./longlist.js?v=ef736e09";
-import { setCount } from "./tab-counts.js?v=ef736e09";
+import { DEMO, emptyPanel } from "./demo.js?v=206107f2";
+import * as LL from "./longlist.js?v=206107f2";
+import { setCount } from "./tab-counts.js?v=206107f2";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;

@@ -7,7 +7,7 @@
 // Rules: no dropdowns or popups (button rows + inline confirms); character names over wallets; nothing signs
 // without the user pressing Sign in their own wallet.
 // Usage: mountFreightLive(el, { prefix, names, icon }) — el is emptied and owned by this module.
-import { seg } from "./seg.js?v=ef736e09";
+import { seg } from "./seg.js?v=206107f2";
 
 const API = "https://api.pelusium.world";
 const GQL = "https://graphql.testnet.sui.io/graphql";
@@ -34,7 +34,7 @@ async function gql(query, variables = {}) {
 }
 
 let P = null;   // the bundle, loaded on first use (330 KB)
-const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=ef736e09"));
+const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=206107f2"));
 
 // One state object for the page's life: the Freight tab re-renders, this survives it.
 const S = { wallets: [], wallet: null, acct: null, charId: null, charName: "", units: [], mine: [],
@@ -43,7 +43,7 @@ const S = { wallets: [], wallet: null, acct: null, charId: null, charName: "", u
 
 export async function mountFreightLive(el, { prefix: p, names = {}, icon }) {
   const chip = (cls, t) => `<span class="${p}-chip ${cls}">${t}</span>`;
-  const stars = await fetch("data/stars.json?v=ef736e09").then((r) => r.json()).catch(() => ({ ids: [] }));
+  const stars = await fetch("data/stars.json?v=206107f2").then((r) => r.json()).catch(() => ({ ids: [] }));
   const starIds = new Set(stars.ids);
   const sysNames = ls.get("starmap:names", {});   // names saved on the Map tab, { id: name }
   const sysLabel = (id) => (id ? `${sysNames[id] || "system"} · ${id}` : "not set");
