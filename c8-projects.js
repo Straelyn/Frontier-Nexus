@@ -8,6 +8,7 @@
 // Demo data in memory until our package is live; every button builds the real transaction (c8-tx.js) as a dry run.
 // Usage: mountC8Projects(el, { prefix })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import * as TX from "./c8-tx.js";
 import * as LL from "./longlist.js";
 import { setCount } from "./tab-counts.js";
@@ -43,10 +44,11 @@ function demo() {
     log: LL.many(log, 10, (x, i) => ({ ...x, ts: x.ts - i * 7 * H })) };
 }
 /** Tab count: open projects. */
-export const projectCount = () => demo().projects.filter((x) => x.open).length;
+export const projectCount = () => !DEMO ? 0 : demo().projects.filter((x) => x.open).length;
 const here = (g) => g.got - g.used - g.carried - g.lost;
 
 export async function mountC8Projects(el, { prefix: p } = {}) {
+  if (!DEMO) return emptyPanel(el, "No projects on chain yet. A project lives in a structure, and Cycle 8 has no player structures so far.");
   await assets;
   const S = demo();
   let tab = "open", as = "owner", openId = S.projects[0].id, mode = "", note = "", confirm = false, adminText = "";

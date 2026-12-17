@@ -6,6 +6,7 @@
 // c8Listings Sold counts (shop), c8Entity grids of c8Owned (fuel, power). Until then: demo notices, tagged DEMO.
 // Usage: mountNotices(el, { prefix, onGo: (tab) => ... })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import { C8 } from "./c8-config.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -40,7 +41,7 @@ function demoNotices() {
 export function mountNotices(el, { prefix: p, onGo } = {}) {
   const KEY = `hub:notices:${p}:gone`;
   let gone = new Set(JSON.parse(localStorage.getItem(KEY) || "[]")), open = false;
-  const list = demoNotices(), demo = !C8.ours.market;
+  const list = DEMO ? demoNotices() : [], demo = !C8.ours.market;
   function render() {
     const live = list.filter((n) => !gone.has(n.id)).sort((a, b) => RANK[a.level] - RANK[b.level] || (a.ends || Infinity) - (b.ends || Infinity));
     const shown = open ? live : live.slice(0, 3);

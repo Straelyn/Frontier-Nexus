@@ -7,6 +7,7 @@
 // real builders (c8-tx.js). "View as" switches between visitor / stall holder / owner in the demo.
 // Usage: mountC8Hall(el, { prefix, unit })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import { C8 } from "./c8-config.js";
 import { c8Hall, c8EntityName, c8Pilot } from "./c8-read.js";
 import * as TX from "./c8-tx.js";
@@ -88,7 +89,7 @@ export async function mountC8Hall(el, { prefix: p, unit = "" } = {}) {
       }
     } catch { hall = null; }
   }
-  if (!hall) hall = demoHall();
+  if (!hall) { if (!DEMO) return emptyPanel(el); hall = demoHall(); }
   if (hall.demo) { hall.orders = LL.many(hall.orders, 20, (o, i) => ({ ...o, id: o.id + i * 100, typeId: i % 2 ? o.typeId : o.typeId, owner: i ? `${o.owner === "Nyra Vale" ? "Pilot" : o.owner} ${i}` : o.owner, priceEach: o.priceEach + BigInt(i) * 10n ** 8n }));
     hall.stalls = LL.many(hall.stalls, 15, (s, i) => ({ ...s, slot: s.slot + i * 10, tenant: i && s.tenant ? `${s.tenant} ${i}` : s.tenant, mine: !i && s.mine })); }
   const me = "Nyra Vale";

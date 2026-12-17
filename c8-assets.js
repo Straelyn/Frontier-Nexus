@@ -4,6 +4,7 @@
 // modules; c8Moves(unit) for activity. Everything falls back to demo data (DEMO tag) until there's something to read.
 // Usage: mountC8Activity(el, { prefix, unit, slots, auditor }) · mountC8Assets(el, { prefix, wallet }) · priceChart(sales, opts)
 
+import { DEMO, emptyPanel } from "./demo.js";
 import * as LL from "./longlist.js";
 import { C8 } from "./c8-config.js";
 import { c8Pilot, c8Owned, c8Entity, c8Items, c8Fit, c8Moves } from "./c8-read.js";
@@ -42,7 +43,7 @@ export async function mountC8Activity(el, { prefix: p, unit = "", slots = [], au
     try { moves = (await c8Moves(unit)).map((x) => ({ ...x, pilot: null })); } catch { moves = []; }
     for (const x of moves) x.pilot = (await c8Pilot(x.wallet).catch(() => null))?.name || `${x.wallet?.slice(0, 6)}…`;
   }
-  if (!moves.length) { moves = demoMoves(); demo = true; }
+  if (!moves.length) { if (!DEMO) return emptyPanel(el); moves = demoMoves(); demo = true; }
   const seen = (s) => auditor || s.who === "shared" || s.mine;
   const visible = slots.filter(seen), slotOf = (n) => slots.find((s) => s.inv === n);
   moves = moves.filter((x) => { const s = slotOf(x.slot); return !s || seen(s); });
@@ -173,7 +174,7 @@ const sysOf = (pl) => locs()[pl.id] || pl.sys || "";
 let lastPlaces = null;
 /** Pins for the Map tab: every place you own that has a system. */
 export function myPins() {
-  return (lastPlaces || demoPlaces()).filter((pl) => sysOf(pl)).map((pl) => ({ sys: sysOf(pl), label: pl.name, kind: pl.kind, note: pl.kind === "ship" ? "ship" : "" }));
+  return (lastPlaces || (DEMO ? demoPlaces() : [])).filter((pl) => sysOf(pl)).map((pl) => ({ sys: sysOf(pl), label: pl.name, kind: pl.kind, note: pl.kind === "ship" ? "ship" : "" }));
 }
 
 async function readPlaces(wallet) {
@@ -195,6 +196,7 @@ export async function mountC8Assets(el, { prefix: p, wallet = "", onMap } = {}) 
   let places = null;
   try { if (wallet) places = await readPlaces(wallet); } catch { places = null; }
   const demo = !places?.length;
+  if (demo && !DEMO) return emptyPanel(el, wallet ? "Nothing found for this wallet on the Cycle 8 chain yet." : "Connect your wallet (top right) to see what you own.");
   if (demo) places = demoPlaces();
   lastPlaces = places;
   // Net worth: each item at its recent price on any market (median of its last 5 sales); sample prices only where

@@ -4,6 +4,7 @@
 // Reads the chain for a connected wallet; demo ships otherwise.
 // Usage: mountC8Ships(el, { prefix, wallet, onSystem })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import { c8Pilot, c8Owned, c8Entity, c8Fit, c8Killmails } from "./c8-read.js";
 import { assets, itemName, hasThrusters } from "./c8-assets.js";
 import * as LL from "./longlist.js";
@@ -64,6 +65,7 @@ export async function mountC8Ships(el, { prefix: p, wallet = "", onSystem } = {}
   await Promise.all([assets, icons]);
   let data = null;
   try { if (wallet) data = await readShips(wallet); } catch { data = null; }
+  if (!data?.ships.length && !DEMO) return emptyPanel(el, wallet ? "No ships found for this wallet on the Cycle 8 chain." : "Connect your wallet (top right) to see your ships.");
   if (!data?.ships.length) { data = demoShips(); data.kills = LL.many(data.kills, 15, (k, i) => ({ ...k, ts: k.ts - i * 864e5, other: i ? `${k.other} ${i}` : k.other }));
     data.ships = LL.many(data.ships, 8, (x, i) => ({ ...x, id: `${x.id}-${i}`, name: i ? `${x.name} ${i}` : x.name })); }
   let pick = localStorage.getItem(store);

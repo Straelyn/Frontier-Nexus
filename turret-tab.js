@@ -6,6 +6,7 @@
 // it moves to C8 once CCP ships turrets. Mock data in memory; buttons say what the real hub would sign.
 // Usage: mountTurrets(el, { prefix, hub })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import { loadAdmin } from "./admin-tab.js";
 import * as LL from "./longlist.js";
 
@@ -54,9 +55,10 @@ function parseId(text) {
 }
 
 /** Tab count: your turrets. */
-export const turretCount = () => demo().length;
+export const turretCount = () => (DEMO ? demo().length : 0);
 
 export function mountTurrets(el, { prefix: p, hub } = {}) {
+  if (!DEMO) return emptyPanel(el, "No player turrets in Cycle 8 yet. This fills in once turrets can be built.");
   const turrets = demo();
   let source = turrets.find((t) => t.ext === "guard")?.id || "", draft = copy(turrets.find((t) => t.id === source)?.s || empty());
   let note = "", err = {}, loadFor = "";

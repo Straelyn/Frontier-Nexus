@@ -14,6 +14,9 @@
 import { seg as segBtns, segs, syncSegs } from "./seg.js";
 
 export async function mountStarmap(el, opts = {}) {
+  // opts.route === false: map only. Cycle 8 has no gates or catapults (travel is by slingshot), so the hubs switch the
+  // planner off until routes mean something again; the code stays for when they do.
+  const routeOff = opts.route === false;
   const th = { star: "200,190,170", hot: "242,207,128", route: "242,207,128", gate: "122,216,240", pgate: "194,58,72", text: "#e6dcc8", dim: "#a89b86", font: "12px system-ui", ...opts.theme };
   const KEY = opts.storageKey || "starmap";
   const load = (k, d) => { try { return JSON.parse(localStorage.getItem(`${KEY}:${k}`)) ?? d; } catch { return d; } };
@@ -107,7 +110,7 @@ export async function mountStarmap(el, opts = {}) {
     if (!ul) return;
     ul.innerHTML = opts.pins.map((p, k) => { const i = pinIndex(p);
       return `<li><b>${p.kind === "ship" ? "▲" : "◆"} ${pesc(p.label)}</b> <span class="sm-dim">${i != null ? pesc(short(i)) : `${pesc(p.sys || "no system set")} (not on the map)`}${p.note ? ` · ${pesc(p.note)}` : ""}</span>
-        ${i != null ? `<span class="sm-cbtns"><button data-pin="${k}" data-pa="show">Show</button><button data-pin="${k}" data-pa="to">Route here</button></span>` : ""}</li>`; }).join("");
+        ${i != null ? `<span class="sm-cbtns"><button data-pin="${k}" data-pa="show">Show</button>${routeOff ? "" : `<button data-pin="${k}" data-pa="to">Route here</button>`}</span>` : ""}</li>`; }).join("");
   }
   function rebuildList() {
     pinAt.clear();
@@ -371,12 +374,12 @@ export async function mountStarmap(el, opts = {}) {
       const s = SIZE[k] * (zoomed > 0.5 ? 1.2 : 1);
       for (const i of b) ctx.fillRect(PX[i] - s / 2, PY[i] - s / 2, s, s);
     });
-    if ($(".sm-npc").value !== "off") {
+    if (!routeOff && $(".sm-npc").value !== "off") {
       ctx.strokeStyle = `rgba(${th.gate},${zoomed > 0.5 ? 0.3 : 0.14})`; ctx.lineWidth = 1; ctx.beginPath();
       for (let k = 0; k < data.gates.length; k += 2) seg(data.gates[k], data.gates[k + 1]);
       ctx.stroke();
     }
-    if ($(".sm-pgates").checked) {
+    if (!routeOff && $(".sm-pgates").checked) {
       ctx.strokeStyle = `rgba(${th.pgate},0.8)`; ctx.lineWidth = 1.5; ctx.setLineDash([2, 3]); ctx.beginPath();
       for (const g of [...(opts.extraLinks || []), ...myGates]) { const a = idx.get(+g.a), b = idx.get(+g.b); if (a != null && b != null) seg(a, b); }
       ctx.stroke(); ctx.setLineDash([]);
@@ -657,7 +660,7 @@ export async function mountStarmap(el, opts = {}) {
   }
   async function welcome() {
     const named = data.ids.reduce((n, _, i) => n + (known(i) ? 1 : 0), 0);
-    info.innerHTML = `${N.toLocaleString()} systems · ${(data.gates.length / 2).toLocaleString()} built-in gate links · ${named.toLocaleString()} with a known name${forge ? ` <span class="sm-dim">(${forgeText()})</span>` : ""}
+    info.innerHTML = `${N.toLocaleString()} systems · ${routeOff ? "" : `${(data.gates.length / 2).toLocaleString()} built-in gate links · `}${named.toLocaleString()} with a known name${forge ? ` <span class="sm-dim">(${forgeText()})</span>` : ""}
     <button class="sm-sendall" hidden></button> <button class="sm-efall" hidden></button>
     <div class="sm-share-names"><span class="sm-dim">Share names:</span>
       <button class="sm-namecode" ${Object.keys(myNames).length ? "" : "hidden"}>Copy my ${Object.keys(myNames).length} name${Object.keys(myNames).length === 1 ? "" : "s"} as a code</button>
@@ -704,6 +707,7 @@ export async function mountStarmap(el, opts = {}) {
     if (b.dataset.pa === "to") { $(".sm-to").value = known(i) || String(data.ids[i]); }
     showCard(i); fit([i]);
   });
+  if (routeOff) el.querySelectorAll(".sm-bar, .sm-gatebox, .sm-copy, [data-v=route]").forEach((x) => { x.hidden = true; x.style.display = "none"; });
   if (opts.from) $(".sm-from").value = opts.from;   // e.g. a freight haul's pickup
   if (opts.to) $(".sm-to").value = opts.to;   // e.g. "Route to" from an auction card
   rebuildList(); renderGates(); renderPins(); welcome(); resize();

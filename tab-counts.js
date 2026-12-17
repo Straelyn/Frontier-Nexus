@@ -22,7 +22,7 @@ export function setCount(tab, part, n) {
 }
 
 /** The number for a tab button ("" if there's none). */
-export const countOf = (tab) => (PARTS[tab] ? Object.values(PARTS[tab]).reduce((a, b) => a + b, 0) : "");
+export const countOf = (tab) => (PARTS[tab] ? Object.values(PARTS[tab]).reduce((a, b) => a + b, 0) || "" : "");
 
 let loaded = false;
 async function readAll() {

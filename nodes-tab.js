@@ -6,6 +6,7 @@
 // fuel); names edited in place + Save names / Undo; per system Select system; per node fold, Select base,
 // Online/Offline; per structure Online/Offline. Mockup: the real hub signs these with the wallet.
 // Usage: mountNodes(el, { prefix: "sf2" | "nx", transfer: true|false })
+import { DEMO, emptyPanel } from "./demo.js";
 
 const MOCK = () => [
   { node: { name: "GH3|O50 > HL7 / DT2", fuel: 495, h: 140, on: true }, items: [["Heavy Catapult", "GH3|O50 > VQ1|E70", true], ["Heavy Catapult", "GH3|O50 > XP9|O60", true]] },
@@ -27,9 +28,10 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&l
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 
 /** Tab count: network nodes. */
-export const nodeCount = () => MOCK().filter((b) => b.node).length;
+export const nodeCount = () => (DEMO ? MOCK().filter((b) => b.node).length : 0);
 
 export function mountNodes(el, { prefix: p, transfer = false }) {
+  if (!DEMO) return emptyPanel(el, "No network nodes in Cycle 8 yet. This fills in once nodes can be built.");
   // every structure gets an id; a node's structures are "b.i", the node itself "b"
   const bases = MOCK().map((b, k) => ({ ...b, id: `${k}`, node: b.node && { ...b.node, id: `${k}` },
     items: b.items.map(([type, name, on], i) => ({ id: `${k}.${i}`, type, name, on })) }));

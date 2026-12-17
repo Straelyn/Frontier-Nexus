@@ -8,6 +8,7 @@
 // Mock data in memory; buttons say what the real hub would sign.
 // Usage: mountBounties(el, { prefix })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import * as LL from "./longlist.js";
 import { setCount } from "./tab-counts.js";
 
@@ -55,9 +56,10 @@ function parsePilot(text) {
 
 /** Tab count: pilots with a live bounty on their head. */
 const wantedCount = (list) => new Set(list.filter((b) => b.expires > Date.now()).map((b) => b.target)).size;
-export const bountyCount = () => wantedCount(demo().bounties);
+export const bountyCount = () => (DEMO ? wantedCount(demo().bounties) : 0);
 
 export function mountBounties(el, { prefix: p } = {}) {
+  if (!DEMO) return emptyPanel(el, "The bounty board isn't on the Cycle 8 chain yet. It comes back once it's rebuilt for Cycle 8.");
   const S = demo();
   let board = S.boards[0], tab = "wanted", open = "", note = "", form = { target: "", amount: "", days: "7" }, matches = null, confirm = "", handTo = "", opening = false;
   const chip = (cls, t) => `<span class="${p}-chip ${cls}">${t}</span>`;

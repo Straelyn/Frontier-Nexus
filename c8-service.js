@@ -4,6 +4,7 @@
 // "Preview as" Bidder / Seller / House admin in the demo. Every button builds the real transaction (c8-tx.js), dry run.
 // Usage: mountC8Service(el, { prefix })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import * as TX from "./c8-tx.js";
 import * as LL from "./longlist.js";
 import { setCount } from "./tab-counts.js";
@@ -34,9 +35,10 @@ function demo() {
 
 /** Tab count: service lots still taking bids. */
 const bidding = (lots) => lots.filter((l) => l.state === "open" && l.ends > Date.now()).length;
-export const serviceCount = () => bidding(demo().lots);
+export const serviceCount = () => (DEMO ? bidding(demo().lots) : 0);
 
 export async function mountC8Service(el, { prefix: p } = {}) {
+  if (!DEMO) return emptyPanel(el, "No service lots on chain yet.");
   await assets;
   const S = demo(), me = "Nyra Vale";
   let as = "bidder", note = "", confirmDown = "", listing = false;

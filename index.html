@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FRONTIER//NEXUS · mockup</title>
+<title>FRONTIER//NEXUS</title>
 <link rel="stylesheet" href="neon-look.css">
 <link rel="stylesheet" href="starmap.css">
 <link rel="stylesheet" href="auctions.css">
@@ -17,7 +17,7 @@
   <div id="notices"></div>
   <section id="view"></section>
   <section id="stereo" hidden></section>
-  <div class="nx-foot">FRONTIER//NEXUS · MOCKUP · BUILD 0</div>
+  <div class="nx-foot">FRONTIER//NEXUS</div>
 </main>
 
 <div id="ticker" class="tk-dock"></div>
@@ -26,6 +26,8 @@ import { startFx } from "./fx.js";
 import { LOOK, LOOK_PALETTE, applyLook } from "./look.js";
 await applyLook();
 import { mountNeonHeader } from "./neon-header.js";
+import { mountWallet, walletAddress, onWallet } from "./wallet.js";
+import { DEMO } from "./demo.js";
 import { mountStarmap } from "./starmap.js";
 import { mountAllAuctions } from "./auctions-all.js";
 import { mountNodes } from "./nodes-tab.js";
@@ -68,12 +70,12 @@ mountNeonHeader(document.getElementById("head"), {
     () => { const t = tickerStats(); return t.started ? `${t.events.toLocaleString()} chain events since login` : "listening to the chain"; },
     () => { const t = tickerStats(); return t.started ? `${t.kills} kill${t.kills === 1 ? "" : "s"} · ${t.jumps.toLocaleString()} jumps logged` : ""; },
     () => { const m = tickerStats().move; return m ? `${m.name.toLowerCase()} ${m.pct >= 0 ? "+" : "−"}${Math.abs(m.pct).toFixed(1)}% this week${m.demo ? " (demo)" : ""}` : ""; },
-    "4 nodes online · fuel 62% (demo)",
+    DEMO ? "4 nodes online · fuel 62% (demo)" : "",
     () => `session ${new Date(performance.now()).toISOString().slice(11, 19)}`,
     () => { const n = document.querySelectorAll("#notices .nt").length + (parseInt(document.querySelector("#notices [data-open]")?.textContent, 10) || 0);
       return n ? `${n} notice${n === 1 ? "" : "s"} waiting` : "no alerts"; },
   ],
-  wallet: '<span>0x7628…9f7b</span><button>Connect</button>',
+  wallet: "",   // filled by mountWallet below
   // typing "slots" opens (or hides again) the hidden slots tab
   words: { slots: () => { slotsOpen = !slotsOpen || cur !== "Slots"; cur = slotsOpen ? "Slots" : (cur === "Slots" ? "Storage" : cur); render(); } },
 });
@@ -106,8 +108,8 @@ const TABS = {
     <div class="nx-panel" style="margin-top:14px"><h2>Service lots <span class="n">hauls · escorts · handovers · Cycle 8 preview</span></h2><div id="c8service"></div></div>` },
   Freight: { html: `<div class="nx-panel"><h2>Freight <span class="n">hauls via Pelusium</span></h2><div id="freight"></div></div>` },
   Nodes: { html: `<div class="nx-panel"><h2>Network nodes <span class="n">by system</span></h2><div id="nodes"></div></div><div class="nx-panel"><h2>Power grids <span class="n">Cycle 8 preview</span></h2><div id="c8grid"></div></div>` },
-  Map: { html: `<div class="nx-panel"><h2>Map / route</h2><div id="starmap"></div></div>` },
-  "Toll gates": { own: true, html: `<div class="nx-panel"><h2>Toll gates</h2><div id="toll"></div></div>` },
+  Map: { html: `<div class="nx-panel"><h2>Map</h2><div id="starmap"></div></div>` },
+  "Toll gates": { own: true, hidden: true, html: `<div class="nx-panel"><h2>Toll gates</h2><div id="toll"></div></div>` },
   Turrets: { html: `<div class="nx-panel"><h2>GUN.exe <span class="n">who your turrets shoot</span></h2><div id="turrets"></div></div>` },
   Slots: { hidden: true, html: `<div class="nx-panel" id="slots"></div>` },
   Stereo: { html: "" },   // >_STEREO lives in #stereo, mounted once and only hidden on other tabs, so music keeps playing
@@ -152,7 +154,7 @@ function render() {
   stereo.hidden = cur !== "Stereo";
   if (cur === "Slots") mountSlots(document.getElementById("slots"), { house: new URLSearchParams(location.search).get("house") || MY_SLOTS_HOUSE, v5: SLOTS_V5_PKG });
   if (cur === "Auction") mountAllAuctions(document.getElementById("all-auctions"), { pkg: AUCTION_PKG, onRoute: (sys) => { routeTo = sys; cur = "Map"; render(); } });
-  if (cur === "Auction") mountC8Auctions(document.getElementById("c8auctions"), { unit: new URLSearchParams(location.search).get("unit") || "", prefix: "nx" });
+  if (cur === "Auction") mountC8Auctions(document.getElementById("c8auctions"), { wallet: walletAddress(), unit: new URLSearchParams(location.search).get("unit") || "", prefix: "nx" });
   if (cur === "Auction") mountC8Service(document.getElementById("c8service"), { prefix: "nx" });
   if (cur === "Market") mountC8Shops(document.getElementById("c8shops"), { prefix: "nx" });
   if (cur === "Market") mountC8BuyOrders(document.getElementById("c8buyorders"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "" });
@@ -161,17 +163,17 @@ function render() {
   if (cur === "Storage") mountC8Armory(document.getElementById("c8armory"), { prefix: "nx" });
   if (cur === "Storage") mountC8Desk(document.getElementById("c8desk"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "" });
   if (cur === "Storage") mountC8Activity(document.getElementById("c8activity"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "", slots: armorySlots() });
-  if (cur === "Assets") mountC8Ships(document.getElementById("c8ships"), { prefix: "nx" });
+  if (cur === "Assets") mountC8Ships(document.getElementById("c8ships"), { wallet: walletAddress(), prefix: "nx" });
   if (cur === "Assets") mountC8Access(document.getElementById("c8access"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "" });
-  if (cur === "Assets") mountC8Assets(document.getElementById("c8assets"), { prefix: "nx", onMap: (sys) => { routeTo = sys; cur = "Map"; render(); } });
+  if (cur === "Assets") mountC8Assets(document.getElementById("c8assets"), { wallet: walletAddress(), prefix: "nx", onMap: (sys) => { routeTo = sys; cur = "Map"; render(); } });
   if (cur === "Admin") mountAdmin(document.getElementById("admin"), { prefix: "nx", hub: "neon", tabs: Object.keys(TABS).filter((k) => !TABS[k].hidden), onChange: renderTabs });
   if (cur === "Freight") mountFreight(document.getElementById("freight"), { prefix: "nx", onRoute: (a, b) => { routeFrom = a; routeTo = b; cur = "Map"; render(); } });
   if (cur === "Turrets") mountTurrets(document.getElementById("turrets"), { prefix: "nx", hub: "neon" });
   if (cur === "Bounties") mountBounties(document.getElementById("bounties"), { prefix: "nx" });
   if (cur === "Toll gates") mountToll(document.getElementById("toll"), { prefix: "nx" });
   if (cur === "Nodes") mountNodes(document.getElementById("nodes"), { prefix: "nx", transfer: true });
-  if (cur === "Nodes") mountC8Grid(document.getElementById("c8grid"), { prefix: "nx" });
-  if (cur === "Map") { mountStarmap(document.getElementById("starmap"), { pins: myPins(), share: "efmap", from: routeFrom, to: routeTo, theme: { star: "185,178,196", hot: "240,223,180", route: "180,140,255", gate: "122,216,240", text: "#e4dccb", dim: "#7c7590", font: "12px 'IBM Plex Mono', monospace" } }); routeTo = routeFrom = ""; }
+  if (cur === "Nodes") mountC8Grid(document.getElementById("c8grid"), { wallet: walletAddress(), prefix: "nx" });
+  if (cur === "Map") { mountStarmap(document.getElementById("starmap"), { route: false, pins: myPins(), share: "efmap", from: routeFrom, to: routeTo, theme: { star: "185,178,196", hot: "240,223,180", route: "180,140,255", gate: "122,216,240", text: "#e4dccb", dim: "#7c7590", font: "12px 'IBM Plex Mono', monospace" } }); routeTo = routeFrom = ""; }
 }
 const PELUSIUM_PKG = "0x9d4e29989a49ba2e32384498ec0d146a230c3e7ca15d476c80adce42209ddb7e";   // Pelusium's live package (original id)
 mountTicker(document.getElementById("ticker"), { prefix: "nx", packages: [{ pkg: AUCTION_PKG, label: "Auctions" }, { pkg: PELUSIUM_PKG, label: "Pelusium" }],
@@ -179,6 +181,8 @@ mountTicker(document.getElementById("ticker"), { prefix: "nx", packages: [{ pkg:
 mountNotices(document.getElementById("notices"), { prefix: "nx", onGo: (tab) => { cur = tab; render(); document.getElementById("tabs").scrollIntoView({ block: "nearest" }); } });
 document.getElementById("asbar").addEventListener("click", (e) => { if (e.target.closest("[data-back]")) { setPreview("neon", "Admins"); cur = "Admin"; render(); } });
 document.getElementById("tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) { cur = b.dataset.k; render(); } });
+mountWallet(document.querySelector("#head .jh-wallet"), { prefix: "nx" });
+onWallet(() => { if (["Assets", "Auction", "Nodes", "Map"].includes(cur)) render(); });   // your ships and assets follow the connected wallet
 render();
 addEventListener("tabcounts", renderTabs);   // panels report their numbers as they redraw
 loadCounts();

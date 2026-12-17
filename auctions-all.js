@@ -90,6 +90,7 @@ function demoLots() {   // shown only while no auction house exists on chain
   ].map((l, i) => ({ ...l, demo: true, lot: i + 1, house: "demo", su: "demo", online: true }));
 }
 
+import { DEMO, emptyPanel } from "./demo.js";
 import { seg, segs } from "./seg.js";
 
 export async function mountAllAuctions(el, { pkg, auctionSite = "", onRoute } = {}) {
@@ -110,7 +111,7 @@ export async function mountAllAuctions(el, { pkg, auctionSite = "", onRoute } = 
     lots = (await Promise.all(hs.map((h) => lotsOf(h).catch(() => [])))).flat();
     await Promise.all(lots.map(async (l) => { l.seller = await walletName(l.seller); }));
   } catch { /* chain unreachable: fall through to the demo */ }
-  if (!lots.length) { lots = demoLots(); demo = true; }
+  if (!lots.length) { if (!DEMO) { el.innerHTML = `<div class="aa"><div class="aa-dim">No auctions running.</div></div>`; return; } lots = demoLots(); demo = true; }
 
   const price = (l) => (l.bids ? l.top : l.start);
   function render() {

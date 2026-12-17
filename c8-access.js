@@ -9,6 +9,7 @@
 // Reads c8Access(id) for ?unit=…; demo structures otherwise.
 // Usage: mountC8Access(el, { prefix, unit })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import { C8 } from "./c8-config.js";
 import { c8Access, c8Manifest } from "./c8-read.js";
 import * as TX from "./c8-tx.js";
@@ -177,6 +178,7 @@ export async function mountC8Access(el, { prefix: p, unit = "" } = {}) {
       list = [{ ...a, name: a.name || "this structure", slots: [], lists: ms.filter(Boolean).map((m) => [m.id, m.name]) }];
     } catch { list = null; }
   }
+  if (!list && !DEMO) return emptyPanel(el, "Open the hub from a structure's dApp link to see who may use it. Cycle 8 has no player structures yet.");
   const isDemo = !list;
   if (!list) { list = demo(); if (LL.LONG) { const v = list[0]; for (let i = 0; i < 40; i++) { v.actions.push({ name: `take:${200 + i}`, reqs: [{ type: "1nv::inventory::Withdrawal", component: 200 + i, data: new Uint8Array() }] }); v.rules.push({ permission: "1nv::inventory::CargoOut", action: `take:${200 + i}`, reqs: [{ type: "c0re::armory::Personal", component: null, data: new Uint8Array() }] }); }
       list = LL.many(list, 6, (x, i) => ({ ...x, id: `${x.id}-${i}`, name: i ? `${x.name} ${i}` : x.name })); } }

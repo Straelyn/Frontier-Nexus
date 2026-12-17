@@ -9,6 +9,7 @@
 // buyer's storage and the seller is paid in the same step.
 // Usage: mountC8Shops(el, { prefix }) · mountC8Auctions(el, { prefix }) · mountC8BuyOrders(el, { prefix, unit })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import { C8 } from "./c8-config.js";
 import { c8Listings, c8Auctions, c8Stock, c8EntityName, c8Online, c8Pilot, c8Sales, c8ShipAuctions, c8Fit, c8MyBids, c8BuyOrders } from "./c8-read.js";
 import { buyOrderCreate, buyOrderFill, buyOrderCancel, TxRecorder } from "./c8-tx.js";
@@ -103,7 +104,7 @@ export async function mountC8Shops(el, { prefix: p } = {}) {
   let rows = [], demo = !C8.ours.market, sales = [];
   try { if (!demo) rows = await enrich(await c8Listings(C8.ours.market)); } catch { demo = true; }
   sales = await allPrices().catch(() => []);
-  if (!rows.length) { rows = demoListings(); demo = true; }
+  if (!rows.length) { if (!DEMO) return emptyPanel(el, "No shops on chain yet. Shops live in structures, and Cycle 8 has no player structures so far."); rows = demoListings(); demo = true; }
   const orders = await buyOrders();
   const bestBid = (t) => orders.filter((o) => o.typeId === Number(t)).reduce((m, o) => (o.priceEach > m ? o.priceEach : m), 0n);
   const demoHist = !sales.length;
@@ -190,7 +191,7 @@ export async function mountC8Auctions(el, { prefix: p, unit = "", wallet = "" } 
       }
     }
   } catch { demo = true; }
-  if (!rows.length) { rows = demoAuctions(); demo = true; }
+  if (!rows.length) { if (!DEMO) return emptyPanel(el, "No auctions on chain yet."); rows = demoAuctions(); demo = true; }
   sales = await allPrices().catch(() => []);
   if (!sales.length) sales = demoSales();
   const here = demo ? "demo1" : unit;
@@ -316,12 +317,12 @@ let ordersP = null;
 /** Open buy orders, chain or demo; shared by the Buy orders panel and the shop cards ("buyers pay up to"). */
 function buyOrders() {
   if (!ordersP) ordersP = (async () => {
-    if (!C8.ours.market) return demoBuyOrders();
+    if (!C8.ours.market) return DEMO ? demoBuyOrders() : [];
     try {
       const rows = await c8BuyOrders(C8.ours.market);
       await Promise.all(rows.map(async (o) => { [o.where, o.buyer] = await Promise.all([c8EntityName(o.entity), pilotName(o.buyer)]); }));
-      return rows.length ? rows : demoBuyOrders();
-    } catch { return demoBuyOrders(); }
+      return rows.length || !DEMO ? rows : demoBuyOrders();
+    } catch { return DEMO ? demoBuyOrders() : []; }
   })();
   return ordersP;
 }
@@ -339,7 +340,7 @@ const live = (rows) => rows.filter((r) => r.ends > Date.now()).length;
 export async function shopCount() {
   let shops = [];
   if (C8.ours.market) try { shops = await c8Listings(C8.ours.market); } catch {}
-  return inStock(shops.length ? shops : demoListings());
+  return inStock(shops.length || !DEMO ? shops : demoListings());
 }
 export async function orderCount() {
   if (C8.ours.market) ordersP = null;   // read again
@@ -348,7 +349,7 @@ export async function orderCount() {
 export async function auctionCount() {
   let rows = [];
   if (C8.ours.market) try { const [a, s] = await Promise.all([c8Auctions(C8.ours.market), c8ShipAuctions(C8.ours.market)]); rows = [...a, ...s]; } catch {}
-  if (!rows.length) rows = demoAuctions();
+  if (!rows.length && DEMO) rows = demoAuctions();
   return live(rows);
 }
 
@@ -372,6 +373,7 @@ export async function mountC8BuyOrders(el, { prefix: p, unit = "" } = {}) {
   segs(el);
   await assets;
   const rows = await buyOrders(), demo = rows.some((o) => o.demo), here = demo ? "demo1" : unit;
+  if (!rows.length && !DEMO) return emptyPanel(el, "No buy orders on chain yet. Buy orders live in structures, and Cycle 8 has no player structures so far.");
   if (!here) { el.querySelector('.seg[data-for="c8bo-where"]').hidden = true; $(".c8bo-where").value = "all"; }
   const held = new Map(MY_STOCK);   // demo: what your docked ship holds; the real hub reads the ship's hold
   let shown = [], pickT = null, confirm = null;

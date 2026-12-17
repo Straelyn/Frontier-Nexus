@@ -6,6 +6,7 @@
 // game ids, so the pilot's chain id is derived from the world's ObjectRegistry (game-ids.js).
 // Usage: mountTicker(el, { prefix: "sf2" | "nx", packages: [{ pkg, label }], onSystem(id) })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import { gameObjectId } from "./game-ids.js";
 import { C8 } from "./c8-config.js";
 import { allPrices, priceMoves } from "./prices.js";
@@ -301,7 +302,7 @@ function mergeItems(evs) {
 const prices = { moves: [], demo: false };
 async function loadPrices() {
   let sales = await allPrices().catch(() => []), demo = false;
-  if (!priceMoves(sales).length) { sales = (await import("./c8-assets.js")).demoSales(); demo = true; }
+  if (!priceMoves(sales).length && DEMO) { sales = (await import("./c8-assets.js")).demoSales(); demo = true; }
   ITEMS = Object.keys(ITEMS).length ? ITEMS : await items;
   Object.assign(prices, { moves: priceMoves(sales).slice(0, 8), demo });
   feed.subs.forEach((f) => f());

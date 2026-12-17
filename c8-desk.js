@@ -5,6 +5,7 @@
 // real builders (c8-tx.js). "Preview as" switches member / auditor / owner in the demo.
 // Usage: mountC8Desk(el, { prefix, unit })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import { C8 } from "./c8-config.js";
 import { c8Desks, c8EntityName, c8Pilot } from "./c8-read.js";
 import * as TX from "./c8-tx.js";
@@ -62,7 +63,7 @@ export async function mountC8Desk(el, { prefix: p, unit = "" } = {}) {
       }
     } catch { desk = null; }
   }
-  if (!desk) desk = demoDesk();
+  if (!desk) { if (!DEMO) return emptyPanel(el); desk = demoDesk(); }
   if (desk.demo) desk.requests = LL.many(desk.requests, 25, (q, i) => ({ ...q, id: q.id + i * 100, who: i && q.who !== "Nyra Vale" ? `${q.who} ${i}` : q.who, at: q.at - i * 36e5 }));
   const me = "Nyra Vale";
   let role = saved.role || "member", show = saved.show || "open", pickT = null, confirm = null, note = "", audNote = "", ownNote = "";

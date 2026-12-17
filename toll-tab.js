@@ -8,6 +8,7 @@
 // what the real hub would sign.
 // Usage: mountToll(el, { prefix })
 
+import { DEMO, emptyPanel } from "./demo.js";
 import * as LL from "./longlist.js";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -55,9 +56,10 @@ function demo() {
 }
 
 /** Tab count: your toll gates. */
-export const tollCount = () => demo().length;
+export const tollCount = () => (DEMO ? demo().length : 0);
 
 export function mountToll(el, { prefix: p } = {}) {
+  if (!DEMO) return emptyPanel(el, "No player gates in Cycle 8 yet, so there are no tolls to set. This fills in once gates can be built.");
   const gates = demo();
   let gate = gates[0], tab = "gate", as = "stranger", note = "", confirmRemove = false, pilotText = "", target = null, grantH = 24, permits = 0, myPassEnds = 0, prices = null, turretPick = null, setup = null;
   const chip = (cls, t) => `<span class="${p}-chip ${cls}">${t}</span>`;

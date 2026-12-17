@@ -3,6 +3,7 @@
 // transaction with c8-tx.js into a TxRecorder and shows what would be signed (dry run).
 // Usage: mountC8Lists(el, { prefix }) · mountC8Armory(el, { prefix }) · Projects live in c8-projects.js
 
+import { DEMO, emptyPanel } from "./demo.js";
 import { C8 } from "./c8-config.js";
 import * as TX from "./c8-tx.js";
 import { seg, segs } from "./seg.js";
@@ -67,6 +68,7 @@ const LISTS = () => [
 const UNITS = [{ id: A(0x301), name: "Armory" }, { id: A(0x302), name: "Projects hall" }, { id: A(0x303), name: "Trade post" }];
 
 export async function mountC8Lists(el, { prefix: p } = {}) {
+  if (!DEMO) return emptyPanel(el, "No lists yet. Lists say who may use a structure, and Cycle 8 has no player structures so far.");
   const lists = LISTS();
   if (LL.LONG) { lists[0].pilots.push(...Array.from({ length: 140 }, (_, i) => `Pilot ${i + 1}`)); lists.push(...Array.from({ length: 20 }, (_, i) => ({ id: A(0x500 + i), cap: A(0x600 + i), name: `Wing ${i + 1}`, pilots: [], used: [] }))); }
   let sel = lists[0].id, note = "";
@@ -137,9 +139,10 @@ const armoryData = () => LL.many(SLOTS(), 10, (s, i) => ({ ...s, inv: s.inv + i 
 
 /** Tab count: item stacks in the slots you can take from. */
 const takeable = (slots) => slots.filter((s) => s.mine || s.take === "list").reduce((n, s) => n + s.items.filter(([, q]) => q > 0).length, 0);
-export const armoryCount = () => takeable(armoryData());
+export const armoryCount = () => (DEMO ? takeable(armoryData()) : 0);
 
 export async function mountC8Armory(el, { prefix: p } = {}) {
+  if (!DEMO) return emptyPanel(el);
   await assets;
   const slots = armoryData();
   let note = "";
