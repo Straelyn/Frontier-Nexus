@@ -7,7 +7,8 @@
 // Rules: no dropdowns or popups (button rows + inline confirms); character names over wallets; nothing signs
 // without the user pressing Sign in their own wallet.
 // Usage: mountFreightLive(el, { prefix, names, icon }) — el is emptied and owned by this module.
-import { seg } from "./seg.js?v=390b5477";
+import { gql } from "./gql.js?v=71821630";
+import { seg } from "./seg.js?v=71821630";
 
 const API = "https://api.pelusium.world";
 const GQL = "https://graphql.testnet.sui.io/graphql";
@@ -27,14 +28,9 @@ const norm = (a) => (a ? "0x" + a.toLowerCase().replace(/^0x/, "").padStart(64, 
 const sui = (mist) => (Number(mist) / 1e9).toLocaleString(undefined, { maximumFractionDigits: 4 });
 const ls = { get: (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } }, set: (k, v) => localStorage.setItem(k, JSON.stringify(v)) };
 
-async function gql(query, variables = {}) {
-  const r = await fetch(GQL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query, variables }) }).then((x) => x.json());
-  if (r.errors?.length) throw new Error(r.errors[0].message);
-  return r.data;
-}
 
 let P = null;   // the bundle, loaded on first use (330 KB)
-const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=390b5477"));
+const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=71821630"));
 
 // One state object for the page's life: the Freight tab re-renders, this survives it.
 const S = { wallets: [], wallet: null, acct: null, charId: null, charName: "", units: [], mine: [],
@@ -43,7 +39,7 @@ const S = { wallets: [], wallet: null, acct: null, charId: null, charName: "", u
 
 export async function mountFreightLive(el, { prefix: p, names = {}, icon }) {
   const chip = (cls, t) => `<span class="${p}-chip ${cls}">${t}</span>`;
-  const stars = await fetch("data/stars.json?v=390b5477").then((r) => r.json()).catch(() => ({ ids: [] }));
+  const stars = await fetch("data/stars.json?v=71821630").then((r) => r.json()).catch(() => ({ ids: [] }));
   const starIds = new Set(stars.ids);
   const sysNames = ls.get("starmap:names", {});   // names saved on the Map tab, { id: name }
   const sysLabel = (id) => (id ? `${sysNames[id] || "system"} · ${id}` : "not set");

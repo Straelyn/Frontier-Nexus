@@ -6,18 +6,17 @@
 // game ids, so the pilot's chain id is derived from the world's ObjectRegistry (game-ids.js).
 // Usage: mountTicker(el, { prefix: "sf2" | "nx", packages: [{ pkg, label }], onSystem(id) })
 
-import { DEMO, emptyPanel } from "./demo.js?v=390b5477";
-import { gameObjectId } from "./game-ids.js?v=390b5477";
-import { C8 } from "./c8-config.js?v=390b5477";
-import { allPrices, priceMoves } from "./prices.js?v=390b5477";
+import { gql } from "./gql.js?v=71821630";
+import { DEMO, emptyPanel } from "./demo.js?v=71821630";
+import { gameObjectId } from "./game-ids.js?v=71821630";
+import { C8 } from "./c8-config.js?v=71821630";
+import { allPrices, priceMoves } from "./prices.js?v=71821630";
 
 const GQL = "https://graphql.testnet.sui.io/graphql";
 const WORLD = "0x7be18d6294e533bedd9a5d70a96ce8d9d4b87a7c74188ba65d3fe966bbed9d92";
 const POLL_MS = 8000, KEEP = 600, KEEP_TICKS = 120, SHOW = 250;
 const WORLD_MODULES = ["killmail", "status", "assembly", "gate", "storage_unit", "turret", "network_node", "metadata", "location",
   "energy", "fuel", "inventory", "character", "rift", "access", "extension_freeze"];
-const gql = (query, variables) => fetch(GQL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query, variables }) })
-  .then((r) => r.json()).then((r) => { if (r.errors?.length) throw new Error(r.errors[0].message); return r.data; });
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const v = (x) => x?.["@variant"] ?? x;
 const num = (n) => Number(n || 0).toLocaleString();
@@ -156,7 +155,7 @@ function mergeC8(evs) {
 // ---- names (cached for the page) ----
 const objs = new Map();      // object id -> { name, typeId, kind } | null, or a pending Promise
 let registry = null;
-const items = fetch("data/items.json?v=390b5477").then((r) => r.json()).catch(() => ({}));
+const items = fetch("data/items.json?v=71821630").then((r) => r.json()).catch(() => ({}));
 let ITEMS = {};
 items.then((x) => (ITEMS = x));
 async function loadObjects(ids) {
@@ -302,7 +301,7 @@ function mergeItems(evs) {
 const prices = { moves: [], demo: false };
 async function loadPrices() {
   let sales = await allPrices().catch(() => []), demo = false;
-  if (!priceMoves(sales).length && DEMO) { sales = (await import("./c8-assets.js?v=390b5477")).demoSales(); demo = true; }
+  if (!priceMoves(sales).length && DEMO) { sales = (await import("./c8-assets.js?v=71821630")).demoSales(); demo = true; }
   ITEMS = Object.keys(ITEMS).length ? ITEMS : await items;
   Object.assign(prices, { moves: priceMoves(sales).slice(0, 8), demo });
   feed.subs.forEach((f) => f());
@@ -377,7 +376,7 @@ function start(packages) {
   feed.started = true;
   const sources = [{ pkg: WORLD, world: "live" }, ...Object.values(C8.packages).map((pkg) => ({ pkg, world: "c8" })),
     ...packages.filter((p) => p.pkg).map((p) => ({ pkg: p.pkg, label: p.label, world: "app" }))];
-  tick(sources, true).then(() => setInterval(() => tick(sources, false), POLL_MS));
+  tick(sources, true).then(() => setInterval(() => { if (!window.__stereoIdle) tick(sources, false); }, POLL_MS));   // no polling while the window isn't in front
   loadPrices(); setInterval(loadPrices, 10 * 60e3);
 }
 

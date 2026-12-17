@@ -8,8 +8,9 @@
 //   const sales = await allPrices()   -> [{ ts, typeId, qty, price (bigint, EVE base units, whole sale), via }]
 //   unitPrice(sales, typeId)          -> recent EVE per unit (median of the last 5 sales) or null
 
-import { C8 } from "./c8-config.js?v=390b5477";
-import { c8Sales } from "./c8-read.js?v=390b5477";
+import { gqlRaw } from "./gql.js?v=71821630";
+import { C8 } from "./c8-config.js?v=71821630";
+import { c8Sales } from "./c8-read.js?v=71821630";
 
 const GQL = "https://graphql.testnet.sui.io/graphql";
 const EXCHANGE = "0xc23061f99b6378debe88daaa18d51fec2937908b8bad4b4b0fd60cf298bbdad5";   // C7 exchange, original id (events keep it)
@@ -20,8 +21,7 @@ async function events(type, pages = 10) {
   const out = [];
   let before = null;
   for (let p = 0; p < pages; p++) {
-    const r = await fetch(GQL, { method: "POST", headers: { "content-type": "application/json" },
-      body: JSON.stringify({ query: `query($t:String!,$b:String){events(last:50,before:$b,filter:{type:$t}){pageInfo{hasPreviousPage startCursor} nodes{timestamp contents{json}}}}`, variables: { t: type, b: before } }) }).then((x) => x.json());
+    const r = await gqlRaw({ query: `query($t:String!,$b:String){events(last:50,before:$b,filter:{type:$t}){pageInfo{hasPreviousPage startCursor} nodes{timestamp contents{json}}}}`, variables: { t: type, b: before } });
     if (r.errors?.length) throw new Error(r.errors[0].message);
     const e = r.data.events;
     out.unshift(...e.nodes.map((n) => ({ ts: Date.parse(n.timestamp), ...n.contents.json })));

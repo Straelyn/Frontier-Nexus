@@ -11,13 +11,12 @@
 //   const inv   = await c8Items(e.inventories[0])  -> [{ typeId, variant, qty }]
 //   const m     = await c8Manifest(id)             -> { id, name, characters: [...] }
 
-import { C8 } from "./c8-config.js?v=390b5477";
+import { gql } from "./gql.js?v=71821630";
+import { C8 } from "./c8-config.js?v=71821630";
 
 const GQL = "https://graphql.testnet.sui.io/graphql";
 const SCALE = 1e9;
 const P = C8.packages;
-const gql = (query, variables) => fetch(GQL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query, variables }) })
-  .then((r) => r.json()).then((r) => { if (r.errors?.length) throw new Error(r.errors[0].message); return r.data; });
 const v = (x) => x?.["@variant"] ?? x;
 const vec = (m) => (m?.contents || []);
 

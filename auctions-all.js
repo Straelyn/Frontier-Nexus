@@ -10,8 +10,6 @@
 
 const GQL = "https://graphql.testnet.sui.io/graphql";
 const ITEM = 0, OPEN = 0, STEP_BPS = 500n;
-const gql = (query, variables) => fetch(GQL, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ query, variables }) })
-  .then((r) => r.json()).then((r) => { if (r.errors?.length) throw new Error(r.errors[0].message); return r.data; });
 const eve = (base, dp = 2) => { const s = BigInt(base).toString().padStart(10, "0"); const w = s.slice(0, -9), f = s.slice(-9, -9 + dp).replace(/0+$/, ""); return `${Number(w).toLocaleString()}${f ? `.${f}` : ""}`; };
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const minNext = (l) => (l.bids === 0 ? l.start : l.top + ((l.top * STEP_BPS) / 10000n || 1n));   // house::min_raise
@@ -90,8 +88,9 @@ function demoLots() {   // shown only while no auction house exists on chain
   ].map((l, i) => ({ ...l, demo: true, lot: i + 1, house: "demo", su: "demo", online: true }));
 }
 
-import { DEMO, emptyPanel } from "./demo.js?v=390b5477";
-import { seg, segs } from "./seg.js?v=390b5477";
+import { gql } from "./gql.js?v=71821630";
+import { DEMO, emptyPanel } from "./demo.js?v=71821630";
+import { seg, segs } from "./seg.js?v=71821630";
 
 export async function mountAllAuctions(el, { pkg, auctionSite = "", onRoute } = {}) {
   el.innerHTML = `<div class="aa"><div class="aa-bar">
@@ -102,7 +101,7 @@ export async function mountAllAuctions(el, { pkg, auctionSite = "", onRoute } = 
     <div class="aa-list"></div></div>`;
   const $ = (s) => el.querySelector(s);
   segs(el);
-  const [names, icons] = await Promise.all([fetch("data/items.json?v=390b5477").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=390b5477").then((r) => r.json()).catch(() => [])]);
+  const [names, icons] = await Promise.all([fetch("data/items.json?v=71821630").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=71821630").then((r) => r.json()).catch(() => [])]);
   const hasIcon = new Set(icons);
 
   let lots = [], demo = false;

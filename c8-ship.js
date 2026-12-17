@@ -4,16 +4,16 @@
 // Reads the chain for a connected wallet; demo ships otherwise.
 // Usage: mountC8Ships(el, { prefix, wallet, onSystem })
 
-import { DEMO, emptyPanel } from "./demo.js?v=390b5477";
-import { c8Pilot, c8Owned, c8Entity, c8Fit, c8Killmails } from "./c8-read.js?v=390b5477";
-import { c8GameObjectId } from "./game-ids.js?v=390b5477";
-import { C8 } from "./c8-config.js?v=390b5477";
-import { assets, itemName, hasThrusters } from "./c8-assets.js?v=390b5477";
-import * as LL from "./longlist.js?v=390b5477";
+import { DEMO, emptyPanel } from "./demo.js?v=71821630";
+import { c8Pilot, c8Owned, c8Entity, c8Fit, c8Killmails } from "./c8-read.js?v=71821630";
+import { c8GameObjectId } from "./game-ids.js?v=71821630";
+import { C8 } from "./c8-config.js?v=71821630";
+import { assets, itemName, hasThrusters } from "./c8-assets.js?v=71821630";
+import * as LL from "./longlist.js?v=71821630";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let ICONS = new Set();
-const icons = fetch("data/icons.json?v=390b5477").then((r) => r.json()).then((i) => { ICONS = new Set(i); }).catch(() => {});
+const icons = fetch("data/icons.json?v=71821630").then((r) => r.json()).then((i) => { ICONS = new Set(i); }).catch(() => {});
 const icon = (t) => (ICONS.has(Number(t)) ? `<img src="icons/${t}.png" alt="" draggable="false">` : `<span class="aa-noimg">?</span>`);
 const mw = (n) => `${(+n).toLocaleString(undefined, { maximumFractionDigits: 2 })} MW`;
 const ago = (ms) => { const h = (Date.now() - ms) / 36e5; return h < 1 ? "just now" : h < 24 ? `${Math.floor(h)}h ago` : `${Math.floor(h / 24)}d ago`; };
@@ -76,9 +76,10 @@ export async function mountC8Ships(el, { prefix: p, wallet = "", onSystem } = {}
   el.innerHTML = `<div class="c8"><div class="aa-dim">reading the chain…</div></div>`;
   await Promise.all([assets, icons]);
   let data = null;
-  try { if (wallet) data = await readShips(wallet); } catch { data = null; }
+  let failed = "";
+  try { if (wallet) data = await readShips(wallet); } catch (e) { data = null; failed = e.message || String(e); }
   if (!data?.ships.length) try { data = (await readFromGame()) || data; } catch { /* keep what we have */ }
-  if (!data?.ships.length && !DEMO) return emptyPanel(el, wallet ? "No ships found for this wallet on the Cycle 8 chain." : "Connect your wallet (top right) to see your ships.");
+  if (!data?.ships.length && !DEMO) return emptyPanel(el, failed ? `Couldn't read the chain just now (${esc(failed)}). Open the tab again in a minute.` : wallet ? "No ships found for this wallet on the Cycle 8 chain." : "Connect your wallet (top right) to see your ships.");
   if (!data?.ships.length) { data = demoShips(); data.kills = LL.many(data.kills, 15, (k, i) => ({ ...k, ts: k.ts - i * 864e5, other: i ? `${k.other} ${i}` : k.other }));
     data.ships = LL.many(data.ships, 8, (x, i) => ({ ...x, id: `${x.id}-${i}`, name: i ? `${x.name} ${i}` : x.name })); }
   let pick = localStorage.getItem(store);

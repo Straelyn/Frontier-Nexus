@@ -8,7 +8,7 @@
 //   - the chain parts are read again every minute once our package is published (nothing to re-read in the demo).
 // Usage: loadCounts(); countOf("Storage"); addEventListener("tabcounts", renderTabs)
 
-import { C8 } from "./c8-config.js?v=390b5477";
+import { C8 } from "./c8-config.js?v=71821630";
 
 const PARTS = {};   // tab -> { part: n }
 const EVENT = "tabcounts";
@@ -27,8 +27,8 @@ export const countOf = (tab) => (PARTS[tab] ? Object.values(PARTS[tab]).reduce((
 let loaded = false;
 async function readAll() {
   // imported here, not at the top: the panels import setCount from this file
-  const [P, M, J, S, T, L, B, N] = await Promise.all(["./c8-panels.js?v=390b5477", "./c8-market.js?v=390b5477", "./c8-projects.js?v=390b5477", "./c8-service.js?v=390b5477",
-    "./turret-tab.js?v=390b5477", "./toll-tab.js?v=390b5477", "./bounty-tab.js?v=390b5477", "./nodes-tab.js?v=390b5477"].map((f) => import(f).catch(() => null)));   // a hub may not ship every tab (toll gates: NEXUS only)
+  const [P, M, J, S, T, L, B, N] = await Promise.all(["./c8-panels.js?v=71821630", "./c8-market.js?v=71821630", "./c8-projects.js?v=71821630", "./c8-service.js?v=71821630",
+    "./turret-tab.js?v=71821630", "./toll-tab.js?v=71821630", "./bounty-tab.js?v=71821630", "./nodes-tab.js?v=71821630"].map((f) => import(f).catch(() => null)));   // a hub may not ship every tab (toll gates: NEXUS only)
   const [shops, orders, auctions] = await Promise.all([M.shopCount().catch(() => 0), M.orderCount().catch(() => 0), M.auctionCount().catch(() => 0)]);
   const first = !loaded;
   loaded = true;
