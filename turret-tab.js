@@ -6,9 +6,9 @@
 // it moves to C8 once CCP ships turrets. Mock data in memory; buttons say what the real hub would sign.
 // Usage: mountTurrets(el, { prefix, hub })
 
-import { DEMO, emptyPanel } from "./demo.js?v=9dc70fd1";
-import { loadAdmin } from "./admin-tab.js?v=9dc70fd1";
-import * as LL from "./longlist.js?v=9dc70fd1";
+import { DEMO, emptyPanel } from "./demo.js?v=fb6cf1bb";
+import { loadAdmin } from "./admin-tab.js?v=fb6cf1bb";
+import * as LL from "./longlist.js?v=fb6cf1bb";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
