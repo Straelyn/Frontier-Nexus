@@ -1,7 +1,7 @@
 // Look particles: rising embers, sparks, drifting KEEP-script runes and words, glyph rings
 // around the emblem. One canvas, no DOM churn, pauses when hidden, off under reduced motion.
 // Egg: RGB mode hue-rotates the canvas in CSS.
-// Usage: import { startFx } from "./fx.js?v=fb6cf1bb";
+// Usage: import { startFx } from "./fx.js?v=b5bae72a";
 //        const fx = startFx({ anchor: document.querySelector(".sf2-emblem") });  fx.stop();
 // Options: palette ([main, second, rare] rgb arrays), dots (same shape: only for the floating dots, sparks and click bursts), rings (false = no glyph rings), ringWords ([inner, outer] letter strings),
 //          ringY (ring centre as a fraction of the anchor's height, default 0.33), ringSize (radius factor, default 0.62), ringAlpha (brightness factor, default 1), embers (count), sparks (count), runes (count), words (array), wordEvery (every Nth rune lane is a word, default 3), runeAlpha (rune brightness factor, default 1), anchor (element for the rings),

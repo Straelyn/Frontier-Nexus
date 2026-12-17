@@ -8,8 +8,8 @@
 // what the real hub would sign.
 // Usage: mountToll(el, { prefix })
 
-import { DEMO, emptyPanel } from "./demo.js?v=fb6cf1bb";
-import * as LL from "./longlist.js?v=fb6cf1bb";
+import { DEMO, emptyPanel } from "./demo.js?v=b5bae72a";
+import * as LL from "./longlist.js?v=b5bae72a";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;

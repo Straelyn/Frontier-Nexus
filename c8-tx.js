@@ -8,7 +8,7 @@
 //   key = { character, characterCap, keyRef: { objectId, version, digest } }   (keyRef = the parked cap)
 // Ids: C8 (CCP packages) and C8.ours.market (ours) from c8-config.js.
 
-import { C8 } from "./c8-config.js?v=fb6cf1bb";
+import { C8 } from "./c8-config.js?v=b5bae72a";
 
 const P = { ...C8.packages, ...(C8.calls || {}) };   // calls go to the newest published code; types keep the original ids
 const call = (tx, pkg, mod, fn, args, typeArguments) => tx.moveCall({ target: `${pkg}::${mod}::${fn}`, arguments: args, ...(typeArguments ? { typeArguments } : {}) });

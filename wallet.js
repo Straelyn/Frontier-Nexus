@@ -3,20 +3,29 @@
 // wallet. The last wallet you used is remembered and reconnected quietly next time.
 // Rules: no dropdowns or popups: picking a wallet is a row of buttons in the header.
 // Usage: mountWallet(el, { prefix }); walletAddress(); onWallet(fn) (called on connect and disconnect)
-import { c8Pilot } from "./c8-read.js?v=fb6cf1bb";
+import { c8Pilot } from "./c8-read.js?v=b5bae72a";
 
 const KEY = "hub:wallet";
 const S = { wallets: [], wallet: null, acct: null, name: "", picking: false, msg: "" };
 const subs = new Set();
 let P = null;   // the wallet-standard bundle shared with the Freight tab, loaded on first use
-const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=fb6cf1bb"));
+const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=b5bae72a"));
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const short = (a) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "");
 
 // Connect log: each step is saved, so if the game greys the window mid-connect, the next open shows how far it got.
 const LOG = "hub:walletlog";
 const logs = () => { try { return JSON.parse(localStorage.getItem(LOG)) || []; } catch { return []; } };
-function log(t) { const l = [...logs(), `${new Date().toLocaleTimeString([], { hour12: false })} ${t}`].slice(-12); localStorage.setItem(LOG, JSON.stringify(l)); }
+function log(t) { const l = [...logs(), `${new Date().toLocaleTimeString([], { hour12: false })} ${t}`].slice(-12); localStorage.setItem(LOG, JSON.stringify(l)); testDraw(); }
+// ?wallettest: a box at the bottom that lists the game's wallets WITHOUT connecting, then connects only when asked,
+// pausing 2 s after each step so the step is saved even if the window freezes right after.
+const TEST = (() => { try { return new URLSearchParams(location.search).has("wallettest"); } catch { return false; } })();
+const pause = () => (TEST ? new Promise((ok) => setTimeout(ok, 2000)) : Promise.resolve());
+let testBox = null, testExtra = "";
+function testDraw() {
+  if (!TEST || !testBox) return;
+  testBox.querySelector("pre").textContent = `${testExtra}\n--- saved log (also kept from the last try) ---\n${logs().join("\n") || "(empty)"}`;
+}
 const timeout = (p, ms, what) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(`${what}: no answer after ${ms / 1000} s`)), ms))]);
 
 addEventListener("error", (e) => { if (logs().length) log(`page error: ${e.message}`); });
@@ -40,6 +49,7 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
   }
   async function find() {
     log("loading the wallet library");
+    await pause();
     const { getWallets } = await timeout(lib(), 20000, "wallet library");
     const reg = getWallets(), pick = () => { S.wallets = reg.get().filter((w) => w.features["standard:connect"] && (w.chains || []).some((c) => c.startsWith("sui:"))); };
     pick();
@@ -49,6 +59,7 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
   async function use(w, silent) {
     try {
       log(`${silent ? "quiet reconnect" : "asking"} ${w.name} to connect`);
+      await pause();
       const r = await timeout(w.features["standard:connect"].connect(silent ? { silent: true } : undefined), silent ? 10000 : 60000, `${w.name} connect`);
       const acct = (r?.accounts || w.accounts || [])[0];
       log(acct ? `account ${short(acct.address)}` : "the wallet shared no account");
@@ -77,6 +88,24 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
     }
   });
   draw();
+  if (TEST && !testBox) {
+    testBox = document.createElement("div");
+    testBox.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#000d;border:1px solid #888;padding:8px;font:12px monospace;color:#ddd;max-height:45vh;overflow:auto";
+    testBox.innerHTML = `<b>Wallet test</b> <button data-t="list">1. List wallets (no connect)</button> <button data-t="go">2. Try connect</button><pre style="white-space:pre-wrap;margin:6px 0 0"></pre>`;
+    document.body.append(testBox);
+    testBox.addEventListener("click", async (e) => {
+      const t = e.target.closest("[data-t]")?.dataset.t;
+      if (t === "list") {
+        try { await find(); } catch (err) { log(`error: ${err.message || err}`); }
+        testExtra = `wallets offered to this page: ${S.wallets.length}\n` + S.wallets.map((w) => `- ${w.name} v${w.version}\n  chains: ${(w.chains || []).join(", ")}\n  features: ${Object.keys(w.features).join(", ")}\n  accounts already shared: ${(w.accounts || []).length}`).join("\n");
+        testDraw();
+      } else if (t === "go") {
+        if (!S.wallets.length) { testExtra += "\n(press 1 first)"; return testDraw(); }
+        use(S.wallets[0]);
+      }
+    });
+    testDraw();
+  }
   // quiet reconnect to the wallet used last time (no prompt; if the wallet wants one, the pilot presses Connect)
   const last = localStorage.getItem(KEY);
   if (last && !S.acct) find().then(() => { const w = S.wallets.find((x) => x.name === last); if (w) use(w, true); }).catch(() => {});

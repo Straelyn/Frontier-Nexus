@@ -7,9 +7,9 @@
 // 2026-12-04): set COIN below. Both coins have 9 decimals, so the *_mist amounts read the same.
 // Package ids come from the SDK (STILLNESS_TESTNET), never hard-coded. Mockup: nothing is signed or sent.
 // Usage: mountFreight(el, { prefix: "sf2" | "nx", onRoute(fromSystemId, toSystemId) })
-import { seg, segs } from "./seg.js?v=fb6cf1bb";
-import { walletName } from "./auctions-all.js?v=fb6cf1bb";
-import { mountFreightLive } from "./freight-live.js?v=fb6cf1bb";
+import { seg, segs } from "./seg.js?v=b5bae72a";
+import { walletName } from "./auctions-all.js?v=b5bae72a";
+import { mountFreightLive } from "./freight-live.js?v=b5bae72a";
 
 const API = "https://api.pelusium.world/api/logistics";
 const COIN = "SUI";   // "EVE" once Pelusium launches on EVE
@@ -23,7 +23,7 @@ const WAITING = [{ flight: "PELU-MOCK01", item: "Reinforced Alloys", qty: 300, c
 export async function mountFreight(el, { prefix: p, onRoute } = {}) {
   const chip = (cls, t) => `<span class="${p}-chip ${cls}">${t}</span>`;
   let view = "board", note = "", jobs = [], demo = false, loaded = false, extOn = false, approved = new Set();
-  const [names, icons] = await Promise.all([fetch("data/items.json?v=fb6cf1bb").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=fb6cf1bb").then((r) => r.json()).catch(() => [])]);
+  const [names, icons] = await Promise.all([fetch("data/items.json?v=b5bae72a").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=b5bae72a").then((r) => r.json()).catch(() => [])]);
   const hasIcon = new Set(icons);
   const icon = (id, qty) => `<div class="aa-img">${hasIcon.has(String(id)) || hasIcon.has(Number(id)) ? `<img src="icons/${id}.png" alt="" draggable="false">` : `<span class="aa-noimg">▣</span>`}${qty ? `<span class="qty">${Number(qty).toLocaleString()}</span>` : ""}</div>`;
 
