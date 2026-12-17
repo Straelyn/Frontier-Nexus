@@ -11,8 +11,8 @@
 //   const inv   = await c8Items(e.inventories[0])  -> [{ typeId, variant, qty }]
 //   const m     = await c8Manifest(id)             -> { id, name, characters: [...] }
 
-import { gql } from "./gql.js?v=806e9521";
-import { C8 } from "./c8-config.js?v=806e9521";
+import { gql } from "./gql.js?v=aaa64567";
+import { C8 } from "./c8-config.js?v=aaa64567";
 
 const GQL = "https://graphql.testnet.sui.io/graphql";
 const SCALE = 1e9;
@@ -39,8 +39,8 @@ async function fields(objectId) {
   const out = [];
   let after = null;
   for (let p = 0; p < 20; p++) {
-    const d = await gql(`query($a:SuiAddress!,$c:String){object(address:$a){dynamicFields(first:50,after:$c){pageInfo{hasNextPage endCursor} nodes{name{type{repr} json} value{... on MoveValue{type{repr} json}}}}}}`, { a: objectId, c: after });
-    const f = d.object?.dynamicFields;
+    const d = await gql(`query($a:SuiAddress!,$c:String){address(address:$a){dynamicFields(first:50,after:$c){pageInfo{hasNextPage endCursor} nodes{name{type{repr} json} value{... on MoveValue{type{repr} json}}}}}}`, { a: objectId, c: after });
+    const f = d.address?.dynamicFields;
     if (!f) break;
     out.push(...f.nodes);
     if (!f.pageInfo.hasNextPage) break;
@@ -121,7 +121,9 @@ export async function c8Items(inv) {
   if (!inv?.table) return [];
   return (await fields(inv.table)).map((f) => {
     const k = f.name.json, val = f.value?.json?.value ?? f.value?.json;
-    return { typeId: k.type_id, variant: k.variant_id, qty: Number(val?.value ?? val ?? 0) };
+    // Live 1.1.31: the LinkedTable node's value is a Balance { quantity, unit_volume, decimals }.
+    const qty = val?.quantity ?? val?.value ?? val ?? 0;
+    return { typeId: k.type_id, variant: k.variant_id, qty: Number(qty), unitVolume: Number(val?.unit_volume ?? 0), decimals: Number(val?.decimals ?? 0) };
   }).filter((x) => x.qty > 0);
 }
 

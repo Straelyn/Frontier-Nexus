@@ -4,16 +4,16 @@
 // Reads the chain for a connected wallet; demo ships otherwise.
 // Usage: mountC8Ships(el, { prefix, wallet, onSystem })
 
-import { DEMO, emptyPanel } from "./demo.js?v=806e9521";
-import { c8Pilot, c8Owned, c8Entity, c8Fit, c8Killmails } from "./c8-read.js?v=806e9521";
-import { c8GameObjectId } from "./game-ids.js?v=806e9521";
-import { C8 } from "./c8-config.js?v=806e9521";
-import { assets, itemName, hasThrusters } from "./c8-assets.js?v=806e9521";
-import * as LL from "./longlist.js?v=806e9521";
+import { DEMO, emptyPanel } from "./demo.js?v=aaa64567";
+import { c8Pilot, c8Owned, c8Entity, c8Fit, c8Killmails } from "./c8-read.js?v=aaa64567";
+import { c8GameObjectId } from "./game-ids.js?v=aaa64567";
+import { C8 } from "./c8-config.js?v=aaa64567";
+import { assets, itemName, hasThrusters } from "./c8-assets.js?v=aaa64567";
+import * as LL from "./longlist.js?v=aaa64567";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let ICONS = new Set();
-const icons = fetch("data/icons.json?v=806e9521").then((r) => r.json()).then((i) => { ICONS = new Set(i); }).catch(() => {});
+const icons = fetch("data/icons.json?v=aaa64567").then((r) => r.json()).then((i) => { ICONS = new Set(i); }).catch(() => {});
 const icon = (t) => (ICONS.has(Number(t)) ? `<img src="icons/${t}.png" alt="" draggable="false">` : `<span class="aa-noimg">?</span>`);
 const mw = (n) => `${(+n).toLocaleString(undefined, { maximumFractionDigits: 2 })} MW`;
 const ago = (ms) => { const h = (Date.now() - ms) / 36e5; return h < 1 ? "just now" : h < 24 ? `${Math.floor(h)}h ago` : `${Math.floor(h / 24)}d ago`; };

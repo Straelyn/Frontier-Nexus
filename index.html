@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FRONTIER//NEXUS</title>
-<link rel="stylesheet" href="neon-look.css?v=806e9521">
-<link rel="stylesheet" href="starmap.css?v=806e9521">
-<link rel="stylesheet" href="auctions.css?v=806e9521">
-<link rel="stylesheet" href="nexus-accents.css?v=806e9521">
+<link rel="stylesheet" href="neon-look.css?v=aaa64567">
+<link rel="stylesheet" href="starmap.css?v=aaa64567">
+<link rel="stylesheet" href="auctions.css?v=aaa64567">
+<link rel="stylesheet" href="nexus-accents.css?v=aaa64567">
 </head>
 <body class="nx">
 <main class="nx-wrap">
@@ -22,37 +22,38 @@
 </main>
 
 <script type="module">
-import { startFx } from "./fx.js?v=806e9521";
-import { LOOK, LOOK_PALETTE, applyLook } from "./look.js?v=806e9521";
+import { startFx } from "./fx.js?v=aaa64567";
+import { LOOK, LOOK_PALETTE, applyLook } from "./look.js?v=aaa64567";
 await applyLook();
-import { mountNeonHeader } from "./neon-header.js?v=806e9521";
-import { mountWallet, walletAddress, onWallet } from "./wallet.js?v=806e9521";
-import { DEMO } from "./demo.js?v=806e9521";
-import { mountStarmap } from "./starmap.js?v=806e9521";
-import { mountAllAuctions } from "./auctions-all.js?v=806e9521";
-import { mountNodes } from "./nodes-tab.js?v=806e9521";
-import { mountStereo } from "./stereo-tab.js?v=806e9521";
-import { mountC8Grid } from "./c8-grid.js?v=806e9521";
-import { mountC8Shops, mountC8Auctions, mountC8BuyOrders } from "./c8-market.js?v=806e9521";
-import { mountC8Lists, mountC8Armory, armorySlots } from "./c8-panels.js?v=806e9521";
-import { mountC8Projects } from "./c8-projects.js?v=806e9521";
-import { mountC8Service } from "./c8-service.js?v=806e9521";
-import { mountC8Activity, mountC8Assets, myPins } from "./c8-assets.js?v=806e9521";
-import { mountNotices } from "./c8-notices.js?v=806e9521";
-import { mountC8Hall } from "./c8-hall.js?v=806e9521";
-import { mountC8Desk } from "./c8-desk.js?v=806e9521";
-import { mountC8Access } from "./c8-access.js?v=806e9521";
-import { mountC8Ships } from "./c8-ship.js?v=806e9521";
-import { mountFreight } from "./freight-tab.js?v=806e9521";
-import { mountTurrets } from "./turret-tab.js?v=806e9521";
-import { loadCounts, countOf } from "./tab-counts.js?v=806e9521";
-import { mountBounties } from "./bounty-tab.js?v=806e9521";
-import { mountToll } from "./toll-tab.js?v=806e9521";
-import { efmapSystems } from "./efmap.js?v=806e9521";
-import { mountAdmin, visibleTabs, previewingAs, setPreview } from "./admin-tab.js?v=806e9521";
+import { mountNeonHeader } from "./neon-header.js?v=aaa64567";
+import { mountWallet, walletAddress, onWallet } from "./wallet.js?v=aaa64567";
+import { DEMO } from "./demo.js?v=aaa64567";
+import { mountStarmap } from "./starmap.js?v=aaa64567";
+import { mountAllAuctions } from "./auctions-all.js?v=aaa64567";
+import { mountNodes } from "./nodes-tab.js?v=aaa64567";
+import { mountStereo } from "./stereo-tab.js?v=aaa64567";
+import { mountC8Grid } from "./c8-grid.js?v=aaa64567";
+import { mountC8Shops, mountC8Auctions, mountC8BuyOrders } from "./c8-market.js?v=aaa64567";
+import { mountC8Lists, mountC8Armory, armorySlots } from "./c8-panels.js?v=aaa64567";
+import { mountC8Manifests } from "./c8-manifests.js?v=aaa64567";
+import { mountC8Projects } from "./c8-projects.js?v=aaa64567";
+import { mountC8Service } from "./c8-service.js?v=aaa64567";
+import { mountC8Activity, mountC8Assets, myPins } from "./c8-assets.js?v=aaa64567";
+import { mountNotices } from "./c8-notices.js?v=aaa64567";
+import { mountC8Hall } from "./c8-hall.js?v=aaa64567";
+import { mountC8Desk } from "./c8-desk.js?v=aaa64567";
+import { mountC8Access } from "./c8-access.js?v=aaa64567";
+import { mountC8Ships } from "./c8-ship.js?v=aaa64567";
+import { mountFreight } from "./freight-tab.js?v=aaa64567";
+import { mountTurrets } from "./turret-tab.js?v=aaa64567";
+import { loadCounts, countOf } from "./tab-counts.js?v=aaa64567";
+import { mountBounties } from "./bounty-tab.js?v=aaa64567";
+import { mountToll } from "./toll-tab.js?v=aaa64567";
+import { efmapSystems } from "./efmap.js?v=aaa64567";
+import { mountAdmin, visibleTabs, previewingAs, setPreview } from "./admin-tab.js?v=aaa64567";
 const AUCTION_PKG = "0xd1783be854ef9a8eb02e66c642ee90d5da16595ae0356a368adaa2d584933f64";   // auction::house
 let routeTo = "", routeFrom = "";   // "Route to" (auction card) / a freight haul opens the Map with these filled
-import { mountSlots } from "./slots-tab.js?v=806e9521";
+import { mountSlots } from "./slots-tab.js?v=aaa64567";
 
 // The hub's own EVE-only slots table (slots v5 create_eve_table). Empty until v5 is published and the table is
 // opened: the tab then shows demo odds. ?house=0x… tries another table read-only.
@@ -109,8 +110,8 @@ const TABS = {
   Slots: { hidden: true, html: `<div class="nx-panel" id="slots"></div>` },
   Stereo: { html: "" },   // >_STEREO lives in #stereo, mounted once and only hidden on other tabs, so music keeps playing
   Bounties: { html: `<div class="nx-panel"><h2>Restitution index <span class="n">EVE on a pilot's head</span></h2><div id="bounties"></div></div>` },
-  Admin: { html: `<div class="nx-panel"><h2>Admin <span class="n">units · lists · panels</span></h2><div id="admin"></div></div>
-    <div class="nx-panel" style="margin-top:14px"><h2>Lists <span class="n">Cycle 8 preview</span></h2><div id="c8lists"></div></div>` },
+  Admin: { html: `${DEMO ? `<div class="nx-panel" style="margin-bottom:14px"><h2>Admin <span class="n">units · lists · panels</span></h2><div id="admin"></div></div>` : ""}
+    <div class="nx-panel"><h2>Manifests <span class="n">who may use your assemblies</span></h2><div id="c8lists"></div></div>` },
 };
 let cur = "Storage";
 { const t = new URLSearchParams(location.search).get("tab"); if (t) { const k = Object.keys(TABS).find((x) => x.toLowerCase() === t.toLowerCase()); if (k && !TABS[k].hidden) cur = k; } }   // ?tab=stereo opens on that tab
@@ -154,14 +155,14 @@ function render() {
   if (cur === "Market") mountC8Shops(document.getElementById("c8shops"), { prefix: "nx" });
   if (cur === "Market") mountC8BuyOrders(document.getElementById("c8buyorders"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "" });
   if (cur === "Market") mountC8Hall(document.getElementById("c8hall"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "" });
-  if (cur === "Admin") mountC8Lists(document.getElementById("c8lists"), { prefix: "nx" });
+  if (cur === "Admin") (DEMO ? mountC8Lists : mountC8Manifests)(document.getElementById("c8lists"), { prefix: "nx", wallet: walletAddress() });
   if (cur === "Storage") mountC8Armory(document.getElementById("c8armory"), { prefix: "nx" });
   if (cur === "Storage") mountC8Desk(document.getElementById("c8desk"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "" });
   if (cur === "Storage") mountC8Activity(document.getElementById("c8activity"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "", slots: armorySlots() });
   if (cur === "Assets") mountC8Ships(document.getElementById("c8ships"), { wallet: walletAddress(), prefix: "nx" });
   if (cur === "Assets") mountC8Access(document.getElementById("c8access"), { prefix: "nx", unit: new URLSearchParams(location.search).get("unit") || "" });
   if (cur === "Assets") mountC8Assets(document.getElementById("c8assets"), { wallet: walletAddress(), prefix: "nx", onMap: (sys) => { routeTo = sys; cur = "Map"; render(); } });
-  if (cur === "Admin") mountAdmin(document.getElementById("admin"), { prefix: "nx", hub: "neon", tabs: Object.keys(TABS).filter((k) => !TABS[k].hidden), onChange: renderTabs });
+  if (cur === "Admin" && DEMO) mountAdmin(document.getElementById("admin"), { prefix: "nx", hub: "neon", tabs: Object.keys(TABS).filter((k) => !TABS[k].hidden), onChange: renderTabs });
   if (cur === "Freight") mountFreight(document.getElementById("freight"), { prefix: "nx", onRoute: (a, b) => { routeFrom = a; routeTo = b; cur = "Map"; render(); } });
   if (cur === "Turrets") mountTurrets(document.getElementById("turrets"), { prefix: "nx", hub: "neon" });
   if (cur === "Bounties") mountBounties(document.getElementById("bounties"), { prefix: "nx" });
@@ -175,7 +176,7 @@ mountNotices(document.getElementById("notices"), { prefix: "nx", onGo: (tab) => 
 document.getElementById("asbar").addEventListener("click", (e) => { if (e.target.closest("[data-back]")) { setPreview("neon", "Admins"); cur = "Admin"; render(); } });
 document.getElementById("tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) { cur = b.dataset.k; render(); } });
 mountWallet(document.querySelector("#head .jh-wallet"), { prefix: "nx" });
-onWallet(() => { if (["Assets", "Auction", "Nodes", "Map"].includes(cur)) render(); });   // your ships and assets follow the connected wallet
+onWallet(() => { if (["Assets", "Auction", "Nodes", "Map", "Admin"].includes(cur)) render(); });   // your ships and assets follow the connected wallet
 render();
 addEventListener("tabcounts", renderTabs);   // panels report their numbers as they redraw
 loadCounts();

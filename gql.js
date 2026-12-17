@@ -1,7 +1,7 @@
 // One shared door to Sui's public GraphQL for every hub panel. The service rate-limits (HTTP 429), and a hub page
 // fires many small queries at once (each creation is several), so requests go out a few at a time and a refused
 // one waits and tries again instead of failing the panel.
-// Usage: import { gql } from "./gql.js?v=806e9521"; const data = await gql(query, variables)
+// Usage: import { gql } from "./gql.js?v=aaa64567"; const data = await gql(query, variables)
 const GQL = "https://graphql.testnet.sui.io/graphql";
 const MAX = 3;
 let active = 0;

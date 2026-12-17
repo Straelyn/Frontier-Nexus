@@ -88,9 +88,9 @@ function demoLots() {   // shown only while no auction house exists on chain
   ].map((l, i) => ({ ...l, demo: true, lot: i + 1, house: "demo", su: "demo", online: true }));
 }
 
-import { gql } from "./gql.js?v=806e9521";
-import { DEMO, emptyPanel } from "./demo.js?v=806e9521";
-import { seg, segs } from "./seg.js?v=806e9521";
+import { gql } from "./gql.js?v=aaa64567";
+import { DEMO, emptyPanel } from "./demo.js?v=aaa64567";
+import { seg, segs } from "./seg.js?v=aaa64567";
 
 export async function mountAllAuctions(el, { pkg, auctionSite = "", onRoute } = {}) {
   el.innerHTML = `<div class="aa"><div class="aa-bar">
@@ -101,7 +101,7 @@ export async function mountAllAuctions(el, { pkg, auctionSite = "", onRoute } = 
     <div class="aa-list"></div></div>`;
   const $ = (s) => el.querySelector(s);
   segs(el);
-  const [names, icons] = await Promise.all([fetch("data/items.json?v=806e9521").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=806e9521").then((r) => r.json()).catch(() => [])]);
+  const [names, icons] = await Promise.all([fetch("data/items.json?v=aaa64567").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=aaa64567").then((r) => r.json()).catch(() => [])]);
   const hasIcon = new Set(icons);
 
   let lots = [], demo = false;

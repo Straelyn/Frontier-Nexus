@@ -1,4 +1,4 @@
-// Admin tab for the hub mockups (both looks). Mock data, kept in this browser (localStorage "hub:admin:<hub>").
+// Admin tab for the hub mockups (both looks). Only with ?demo=1 (live, the Admin tab is just Manifests). Mock data, kept in this browser (localStorage "hub:admin:<hub>").
 // Sections:
 //   Units    - your units: extension, system, status, pause, dApp link; each unit's own lists (Auditors, Members,
 //              Blocked) with add / remove, "Load a saved list" (replace or add) and "Save as list".
@@ -10,6 +10,8 @@
 //              nothing piles up to withdraw), pause every unit.
 //   Log      - what was changed here.
 // Usage: mountAdmin(el, { prefix, hub, tabs: [tab names], onChange }) ; visibleTabs(hub, tabs) for the tab bar.
+
+import { DEMO } from "./demo.js?v=aaa64567";
 
 export const AUDIENCES = ["Everyone", "Members", "Auditors", "Admins"];
 const SLOTS = ["Auditors", "Members", "Blocked"];
@@ -44,10 +46,11 @@ export function loadAdmin(hub) {
 const audienceOf = (s, tab, unit = s.cur) => s.panels.unit[unit]?.[tab] || "Everyone";
 /** Tabs the current "Preview as" visitor sees; the Admin tab only for admins. */
 export function visibleTabs(hub, tabs) {
+  if (!DEMO) return tabs;   // tab audiences are part of the sample admin; live, everyone sees every tab
   const s = loadAdmin(hub);
   return tabs.filter((t) => (t === "Admin" ? s.as === "Admins" : rank(s.as) >= rank(audienceOf(s, t))));
 }
-export const previewingAs = (hub) => loadAdmin(hub).as;
+export const previewingAs = (hub) => (DEMO ? loadAdmin(hub).as : "Admins");
 export function setPreview(hub, as) { const s = loadAdmin(hub); s.as = as; localStorage.setItem(key(hub), JSON.stringify(s)); }
 
 export function mountAdmin(el, { prefix: p, hub, tabs, onChange = () => {} }) {

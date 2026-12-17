@@ -3,13 +3,13 @@
 // wallet. The last wallet you used is remembered and reconnected quietly next time.
 // Rules: no dropdowns or popups: picking a wallet is a row of buttons in the header.
 // Usage: mountWallet(el, { prefix }); walletAddress(); onWallet(fn) (called on connect and disconnect)
-import { c8Pilot } from "./c8-read.js?v=806e9521";
+import { c8Pilot } from "./c8-read.js?v=aaa64567";
 
 const KEY = "hub:wallet";
 const S = { wallets: [], wallet: null, acct: null, name: "", picking: false, msg: "" };
 const subs = new Set();
 let P = null;   // the wallet-standard bundle shared with the Freight tab, loaded on first use
-const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=806e9521"));
+const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=aaa64567"));
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const short = (a) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "");
 
@@ -132,4 +132,18 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
   // quiet reconnect to the wallet used last time (no prompt; if the wallet wants one, the pilot presses Connect)
   const last = localStorage.getItem(KEY);
   if (last && !S.acct && !IN_GAME) find().then(() => { const w = S.wallets.find((x) => x.name === last); if (w) use(w, true); }).catch(() => {});
+}
+
+/** Whether the connected wallet can send CCP-sponsored actions (EVE Vault and the game's wallet can). */
+export const canSponsor = () => !!S.wallet?.features["evefrontier:sponsoredTransaction"]?.signSponsoredTransaction;
+export const inGame = () => IN_GAME;
+/** Send one CCP-sponsored action (CCP pays the gas): manifest create / add / remove / attach / detach, metadata, power.
+ *  input as in @evefrontier/wallet-core SponsoredTransactionInput, e.g. { txAction: "manifest-create", name }. */
+export async function sponsored(input) {
+  const f = S.wallet?.features["evefrontier:sponsoredTransaction"];
+  if (!S.acct) throw new Error("connect your wallet first");
+  if (!f?.signSponsoredTransaction) throw new Error("this wallet can't send sponsored actions (EVE Vault can)");
+  const r = await f.signSponsoredTransaction(input);
+  if (r?.executionStatus && r.executionStatus !== "success") throw new Error(r.executionErrorMessage || r.executionStatus);
+  return r;
 }

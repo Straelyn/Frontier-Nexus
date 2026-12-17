@@ -8,12 +8,12 @@
 // Demo data in memory until our package is live; every button builds the real transaction (c8-tx.js) as a dry run.
 // Usage: mountC8Projects(el, { prefix })
 
-import { DEMO, emptyPanel } from "./demo.js?v=806e9521";
-import * as TX from "./c8-tx.js?v=806e9521";
-import * as LL from "./longlist.js?v=806e9521";
-import { setCount } from "./tab-counts.js?v=806e9521";
-import { seg, segs } from "./seg.js?v=806e9521";
-import { head, dry, A, KEY, SHIP, ME, assets, icon, itemName, esc, plural } from "./c8-panels.js?v=806e9521";
+import { DEMO, emptyPanel } from "./demo.js?v=aaa64567";
+import * as TX from "./c8-tx.js?v=aaa64567";
+import * as LL from "./longlist.js?v=aaa64567";
+import { setCount } from "./tab-counts.js?v=aaa64567";
+import { seg, segs } from "./seg.js?v=aaa64567";
+import { head, dry, A, KEY, SHIP, ME, assets, icon, itemName, esc, plural } from "./c8-panels.js?v=aaa64567";
 
 const HOST = A(0x302);
 const PILOT_IDS = { "Nyra Vale": A(0x501), "Ash Corvin": A(0x502), "Mira Sol": A(0x503), "Tal Reyes": A(0x504), "Juno Pike": A(0x505), "Demo Pilot A": A(0x506) };
