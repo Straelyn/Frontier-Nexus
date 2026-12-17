@@ -3,13 +3,13 @@
 // wallet. The last wallet you used is remembered and reconnected quietly next time.
 // Rules: no dropdowns or popups: picking a wallet is a row of buttons in the header.
 // Usage: mountWallet(el, { prefix }); walletAddress(); onWallet(fn) (called on connect and disconnect)
-import { c8Pilot } from "./c8-read.js?v=b357d458";
+import { c8Pilot } from "./c8-read.js?v=ef736e09";
 
 const KEY = "hub:wallet";
 const S = { wallets: [], wallet: null, acct: null, name: "", picking: false, msg: "" };
 const subs = new Set();
 let P = null;   // the wallet-standard bundle shared with the Freight tab, loaded on first use
-const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=b357d458"));
+const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=ef736e09"));
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const short = (a) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "");
 
@@ -56,7 +56,7 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
     log(`found ${S.wallets.length} wallet(s): ${S.wallets.map((w) => `${w.name} [${(w.chains || []).join(",")}]`).join("; ") || "none"}`);
     if (!S.listening) { S.listening = true; reg.on("register", () => { pick(); if (S.picking) draw(); const last = localStorage.getItem(KEY), w = !S.acct && S.wallets.find((x) => x.name === last); if (w) use(w, true); }); }
   }
-  async function use(w, silent) {
+  async function use(w, silent, loud = false) {
     try {
       log(`${silent ? "quiet reconnect" : "asking"} ${w.name} to connect`);
       await pause();
@@ -71,7 +71,7 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
       draw();
       log(`connected as ${S.name || short(acct.address)}`);
       subs.forEach((f) => f(acct.address));
-    } catch (e) { log(`error: ${e.message || e}`); if (!silent) { S.msg = `Didn't connect: ${e.message || e}`; S.picking = false; draw(); } }
+    } catch (e) { log(`error: ${e.message || e}`); if (!silent || loud) { S.msg = `Didn't connect: ${e.message || e}`; S.picking = false; draw(); } }
   }
   el.addEventListener("click", async (e) => {
     const b = e.target.closest("button");
@@ -91,7 +91,7 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
   if (TEST && !testBox) {
     testBox = document.createElement("div");
     testBox.style.cssText = "position:fixed;left:8px;right:8px;bottom:8px;z-index:9999;background:#000d;border:1px solid #888;padding:8px;font:12px monospace;color:#ddd;max-height:45vh;overflow:auto";
-    testBox.innerHTML = `<b>Wallet test</b> <button data-t="list">1. List wallets (no connect)</button> <button data-t="go">2. Try connect</button><pre style="white-space:pre-wrap;margin:6px 0 0"></pre>`;
+    testBox.innerHTML = `<b>Wallet test</b> <button data-t="list">1. List wallets (no connect)</button> <button data-t="go">2. Try connect</button> <button data-t="silent">3. Quiet connect</button> <button data-t="onload">4. Connect on next open</button><pre style="white-space:pre-wrap;margin:6px 0 0"></pre>`;
     document.body.append(testBox);
     testBox.addEventListener("click", async (e) => {
       const t = e.target.closest("[data-t]")?.dataset.t;
@@ -99,12 +99,22 @@ export function mountWallet(el, { prefix: p = "nx" } = {}) {
         try { await find(); } catch (err) { log(`error: ${err.message || err}`); }
         testExtra = `wallets offered to this page: ${S.wallets.length}\n` + S.wallets.map((w) => `- ${w.name} v${w.version}\n  chains: ${(w.chains || []).join(", ")}\n  features: ${Object.keys(w.features).join(", ")}\n  accounts already shared: ${(w.accounts || []).length}`).join("\n");
         testDraw();
+      } else if (t === "silent") {
+        if (!S.wallets.length) { testExtra += "\n(press 1 first)"; return testDraw(); }
+        use(S.wallets[0], true, true);
+      } else if (t === "onload") {
+        localStorage.setItem("hub:wallettest:onload", "1"); log("set: connect as soon as the page opens next time (close and reopen now)");
       } else if (t === "go") {
         if (!S.wallets.length) { testExtra += "\n(press 1 first)"; return testDraw(); }
         use(S.wallets[0]);
       }
     });
     testDraw();
+    if (localStorage.getItem("hub:wallettest:onload")) {   // like CCP's autoConnect: connect on load, no click
+      localStorage.removeItem("hub:wallettest:onload");
+      log("page opened: connecting on load, no click");
+      find().then(() => S.wallets[0] && use(S.wallets[0])).catch((err) => log(`error: ${err.message || err}`));
+    }
   }
   // quiet reconnect to the wallet used last time (no prompt; if the wallet wants one, the pilot presses Connect)
   const last = localStorage.getItem(KEY);
