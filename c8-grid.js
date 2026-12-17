@@ -4,14 +4,14 @@
 // package exists; the switches show what the hub will send (grid on/off, per-module desired state, bulk = one PTB).
 // Usage: mountC8Grid(el, { prefix: "sf2" | "nx", wallet })
 
-import { C8 } from "./c8-config.js";
-import { c8Recent, c8Entity, c8Pilot, c8Owned, c8Items } from "./c8-read.js";
-import { setPower, TxRecorder } from "./c8-tx.js";
+import { C8 } from "./c8-config.js?v=9dc70fd1";
+import { c8Recent, c8Entity, c8Pilot, c8Owned, c8Items } from "./c8-read.js?v=9dc70fd1";
+import { setPower, TxRecorder } from "./c8-tx.js?v=9dc70fd1";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const num = (n, d = 1) => Number(n || 0).toLocaleString(undefined, { maximumFractionDigits: d });
 let ITEMS = {};
-const items = fetch("data/items.json").then((r) => r.json()).then((x) => (ITEMS = x)).catch(() => {});
+const items = fetch("data/items.json?v=9dc70fd1").then((r) => r.json()).then((x) => (ITEMS = x)).catch(() => {});
 const tname = (id) => ITEMS[String(id)] || `type ${id}`;
 
 export function mountC8Grid(el, { prefix: p, wallet } = {}) {

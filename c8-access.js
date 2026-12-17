@@ -9,15 +9,15 @@
 // Reads c8Access(id) for ?unit=…; demo structures otherwise.
 // Usage: mountC8Access(el, { prefix, unit })
 
-import { DEMO, emptyPanel } from "./demo.js";
-import { C8 } from "./c8-config.js";
-import { c8Access, c8Manifest } from "./c8-read.js";
-import * as TX from "./c8-tx.js";
-import * as LL from "./longlist.js";
+import { DEMO, emptyPanel } from "./demo.js?v=9dc70fd1";
+import { C8 } from "./c8-config.js?v=9dc70fd1";
+import { c8Access, c8Manifest } from "./c8-read.js?v=9dc70fd1";
+import * as TX from "./c8-tx.js?v=9dc70fd1";
+import * as LL from "./longlist.js?v=9dc70fd1";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 let NAMES = {};
-const assets = fetch("data/items.json").then((r) => r.json()).then((n) => { NAMES = n; }).catch(() => {});
+const assets = fetch("data/items.json?v=9dc70fd1").then((r) => r.json()).then((n) => { NAMES = n; }).catch(() => {});
 const itemName = (t) => NAMES[String(t)] || `item ${t}`;
 const KEY = { character: "0x1", characterCap: "0x2", keyRef: { objectId: "0x3", version: "1", digest: "1" } };
 function steps(build) {

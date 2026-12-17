@@ -7,13 +7,13 @@
 // real builders (c8-tx.js). "View as" switches between visitor / stall holder / owner in the demo.
 // Usage: mountC8Hall(el, { prefix, unit })
 
-import { DEMO, emptyPanel } from "./demo.js";
-import { C8 } from "./c8-config.js";
-import { c8Hall, c8EntityName, c8Pilot } from "./c8-read.js";
-import * as TX from "./c8-tx.js";
-import { seg, segs } from "./seg.js";
-import * as LL from "./longlist.js";
-import { holdBox, holdPicks, bindHold, fromHold } from "./c8-panels.js";
+import { DEMO, emptyPanel } from "./demo.js?v=9dc70fd1";
+import { C8 } from "./c8-config.js?v=9dc70fd1";
+import { c8Hall, c8EntityName, c8Pilot } from "./c8-read.js?v=9dc70fd1";
+import * as TX from "./c8-tx.js?v=9dc70fd1";
+import { seg, segs } from "./seg.js?v=9dc70fd1";
+import * as LL from "./longlist.js?v=9dc70fd1";
+import { holdBox, holdPicks, bindHold, fromHold } from "./c8-panels.js?v=9dc70fd1";
 
 const E = 10n ** 9n, H = 3600e3, DAY = 24 * H;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -22,7 +22,7 @@ const parseEve = (v) => { const m = /^(\d+)(?:\.(\d+))?$/.exec(String(v).trim())
 const pct = (bps) => `${(bps / 100).toLocaleString(undefined, { maximumFractionDigits: 2 })}%`;
 const cut = (v, bps) => (BigInt(v) * BigInt(bps)) / 10000n;
 let NAMES = {}, ICONS = new Set();
-const assets = Promise.all([fetch("data/items.json").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json").then((r) => r.json()).catch(() => [])])
+const assets = Promise.all([fetch("data/items.json?v=9dc70fd1").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=9dc70fd1").then((r) => r.json()).catch(() => [])])
   .then(([n, i]) => { NAMES = n; ICONS = new Set(i); });
 const itemName = (t) => NAMES[String(t)] || `Item ${t}`;
 const icon = (t) => (ICONS.has(Number(t)) ? `<img src="icons/${t}.png" alt="" draggable="false">` : `<span class="aa-noimg">?</span>`);

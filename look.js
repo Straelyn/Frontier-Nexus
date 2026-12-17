@@ -5,7 +5,7 @@
 //   violet:  neon-look.css as written. Saved for later.
 //   umber:   from a Drifter-in-nebula screenshot: umber near-black, khaki-olive accents, amber lines, teal lights. Saved for later.
 // Open a saved one with ?look=violet or ?look=umber (remembered in this browser); ?look=drifter goes back.
-// Usage: import { LOOK, LOOK_PALETTE, applyLook } from "./look.js"; await applyLook(); palette = LOOK_PALETTE[LOOK]
+// Usage: import { LOOK, LOOK_PALETTE, applyLook } from "./look.js?v=9dc70fd1"; await applyLook(); palette = LOOK_PALETTE[LOOK]
 
 const KEY = "hub:nx:look";
 const asked = new URLSearchParams(location.search).get("look");

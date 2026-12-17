@@ -90,8 +90,8 @@ function demoLots() {   // shown only while no auction house exists on chain
   ].map((l, i) => ({ ...l, demo: true, lot: i + 1, house: "demo", su: "demo", online: true }));
 }
 
-import { DEMO, emptyPanel } from "./demo.js";
-import { seg, segs } from "./seg.js";
+import { DEMO, emptyPanel } from "./demo.js?v=9dc70fd1";
+import { seg, segs } from "./seg.js?v=9dc70fd1";
 
 export async function mountAllAuctions(el, { pkg, auctionSite = "", onRoute } = {}) {
   el.innerHTML = `<div class="aa"><div class="aa-bar">
@@ -102,7 +102,7 @@ export async function mountAllAuctions(el, { pkg, auctionSite = "", onRoute } = 
     <div class="aa-list"></div></div>`;
   const $ = (s) => el.querySelector(s);
   segs(el);
-  const [names, icons] = await Promise.all([fetch("data/items.json").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json").then((r) => r.json()).catch(() => [])]);
+  const [names, icons] = await Promise.all([fetch("data/items.json?v=9dc70fd1").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=9dc70fd1").then((r) => r.json()).catch(() => [])]);
   const hasIcon = new Set(icons);
 
   let lots = [], demo = false;
