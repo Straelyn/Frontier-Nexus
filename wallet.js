@@ -3,13 +3,13 @@
 // wallet. The last wallet you used is remembered and reconnected quietly next time.
 // Rules: no dropdowns or popups: picking a wallet is a row of buttons in the header.
 // Usage: mountWallet(el, { prefix }); walletAddress(); onWallet(fn) (called on connect and disconnect)
-import { c8Pilot } from "./c8-read.js?v=b5bae72a";
+import { c8Pilot } from "./c8-read.js?v=b357d458";
 
 const KEY = "hub:wallet";
 const S = { wallets: [], wallet: null, acct: null, name: "", picking: false, msg: "" };
 const subs = new Set();
 let P = null;   // the wallet-standard bundle shared with the Freight tab, loaded on first use
-const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=b5bae72a"));
+const lib = async () => (P ||= await import("./vendor/pelusium-live.js?v=b357d458"));
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const short = (a) => (a ? `${a.slice(0, 6)}…${a.slice(-4)}` : "");
 
@@ -19,12 +19,12 @@ const logs = () => { try { return JSON.parse(localStorage.getItem(LOG)) || []; }
 function log(t) { const l = [...logs(), `${new Date().toLocaleTimeString([], { hour12: false })} ${t}`].slice(-12); localStorage.setItem(LOG, JSON.stringify(l)); testDraw(); }
 // ?wallettest: a box at the bottom that lists the game's wallets WITHOUT connecting, then connects only when asked,
 // pausing 2 s after each step so the step is saved even if the window freezes right after.
-const TEST = (() => { try { return new URLSearchParams(location.search).has("wallettest"); } catch { return false; } })();
+const TEST = (() => { try { return new URLSearchParams(location.search).has("wallettest") || /wallet-test\.html$/.test(location.pathname); } catch { return false; } })();
 const pause = () => (TEST ? new Promise((ok) => setTimeout(ok, 2000)) : Promise.resolve());
 let testBox = null, testExtra = "";
 function testDraw() {
   if (!TEST || !testBox) return;
-  testBox.querySelector("pre").textContent = `${testExtra}\n--- saved log (also kept from the last try) ---\n${logs().join("\n") || "(empty)"}`;
+  testBox.querySelector("pre").textContent = `page: ${location.href}\n${testExtra}\n--- saved log (also kept from the last try) ---\n${logs().join("\n") || "(empty)"}`;
 }
 const timeout = (p, ms, what) => Promise.race([p, new Promise((_, no) => setTimeout(() => no(new Error(`${what}: no answer after ${ms / 1000} s`)), ms))]);
 

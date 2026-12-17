@@ -3,17 +3,17 @@
 // transaction with c8-tx.js into a TxRecorder and shows what would be signed (dry run).
 // Usage: mountC8Lists(el, { prefix }) · mountC8Armory(el, { prefix }) · Projects live in c8-projects.js
 
-import { DEMO, emptyPanel } from "./demo.js?v=b5bae72a";
-import { C8 } from "./c8-config.js?v=b5bae72a";
-import * as TX from "./c8-tx.js?v=b5bae72a";
-import { seg, segs } from "./seg.js?v=b5bae72a";
-import * as LL from "./longlist.js?v=b5bae72a";
-import { setCount } from "./tab-counts.js?v=b5bae72a";
+import { DEMO, emptyPanel } from "./demo.js?v=b357d458";
+import { C8 } from "./c8-config.js?v=b357d458";
+import * as TX from "./c8-tx.js?v=b357d458";
+import { seg, segs } from "./seg.js?v=b357d458";
+import * as LL from "./longlist.js?v=b357d458";
+import { setCount } from "./tab-counts.js?v=b357d458";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
 let NAMES = {}, ICONS = new Set();
-const assets = Promise.all([fetch("data/items.json?v=b5bae72a").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=b5bae72a").then((r) => r.json()).catch(() => [])])
+const assets = Promise.all([fetch("data/items.json?v=b357d458").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=b357d458").then((r) => r.json()).catch(() => [])])
   .then(([n, i]) => { NAMES = n; ICONS = new Set(i); });
 const itemName = (t) => NAMES[String(t)] || `Item ${t}`;
 const icon = (t) => (ICONS.has(Number(t)) ? `<img src="icons/${t}.png" alt="" draggable="false">` : `<span class="aa-noimg">?</span>`);

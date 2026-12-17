@@ -6,8 +6,8 @@
 // c8Listings Sold counts (shop), c8Entity grids of c8Owned (fuel, power). Until then: demo notices, tagged DEMO.
 // Usage: mountNotices(el, { prefix, onGo: (tab) => ... })
 
-import { DEMO, emptyPanel } from "./demo.js?v=b5bae72a";
-import { C8 } from "./c8-config.js?v=b5bae72a";
+import { DEMO, emptyPanel } from "./demo.js?v=b357d458";
+import { C8 } from "./c8-config.js?v=b357d458";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const H = 3600e3, M = 60e3;

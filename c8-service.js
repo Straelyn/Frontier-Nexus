@@ -4,12 +4,12 @@
 // "Preview as" Bidder / Seller / House admin in the demo. Every button builds the real transaction (c8-tx.js), dry run.
 // Usage: mountC8Service(el, { prefix })
 
-import { DEMO, emptyPanel } from "./demo.js?v=b5bae72a";
-import * as TX from "./c8-tx.js?v=b5bae72a";
-import * as LL from "./longlist.js?v=b5bae72a";
-import { setCount } from "./tab-counts.js?v=b5bae72a";
-import { seg, segs } from "./seg.js?v=b5bae72a";
-import { dry, A, assets, icon, itemName, esc } from "./c8-panels.js?v=b5bae72a";
+import { DEMO, emptyPanel } from "./demo.js?v=b357d458";
+import * as TX from "./c8-tx.js?v=b357d458";
+import * as LL from "./longlist.js?v=b357d458";
+import { setCount } from "./tab-counts.js?v=b357d458";
+import { seg, segs } from "./seg.js?v=b357d458";
+import { dry, A, assets, icon, itemName, esc } from "./c8-panels.js?v=b357d458";
 
 const E = 1e9, H = 36e5;
 const HOUSE = A(0x601);

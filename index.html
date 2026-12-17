@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FRONTIER//NEXUS</title>
-<link rel="stylesheet" href="neon-look.css?v=b5bae72a">
-<link rel="stylesheet" href="starmap.css?v=b5bae72a">
-<link rel="stylesheet" href="auctions.css?v=b5bae72a">
-<link rel="stylesheet" href="nexus-accents.css?v=b5bae72a">
+<link rel="stylesheet" href="neon-look.css?v=b357d458">
+<link rel="stylesheet" href="starmap.css?v=b357d458">
+<link rel="stylesheet" href="auctions.css?v=b357d458">
+<link rel="stylesheet" href="nexus-accents.css?v=b357d458">
 </head>
 <body class="nx">
 <main class="nx-wrap">
@@ -17,43 +17,44 @@
   <div id="notices"></div>
   <section id="view"></section>
   <section id="stereo" hidden></section>
+  <a href="wallet-test.html" hidden></a>
   <div class="nx-foot">FRONTIER//NEXUS</div>
 </main>
 
 <div id="ticker" class="tk-dock"></div>
 <script type="module">
-import { startFx } from "./fx.js?v=b5bae72a";
-import { LOOK, LOOK_PALETTE, applyLook } from "./look.js?v=b5bae72a";
+import { startFx } from "./fx.js?v=b357d458";
+import { LOOK, LOOK_PALETTE, applyLook } from "./look.js?v=b357d458";
 await applyLook();
-import { mountNeonHeader } from "./neon-header.js?v=b5bae72a";
-import { mountWallet, walletAddress, onWallet } from "./wallet.js?v=b5bae72a";
-import { DEMO } from "./demo.js?v=b5bae72a";
-import { mountStarmap } from "./starmap.js?v=b5bae72a";
-import { mountAllAuctions } from "./auctions-all.js?v=b5bae72a";
-import { mountNodes } from "./nodes-tab.js?v=b5bae72a";
-import { mountStereo } from "./stereo-tab.js?v=b5bae72a";
-import { mountC8Grid } from "./c8-grid.js?v=b5bae72a";
-import { mountC8Shops, mountC8Auctions, mountC8BuyOrders } from "./c8-market.js?v=b5bae72a";
-import { mountC8Lists, mountC8Armory, armorySlots } from "./c8-panels.js?v=b5bae72a";
-import { mountC8Projects } from "./c8-projects.js?v=b5bae72a";
-import { mountC8Service } from "./c8-service.js?v=b5bae72a";
-import { mountC8Activity, mountC8Assets, myPins } from "./c8-assets.js?v=b5bae72a";
-import { mountNotices } from "./c8-notices.js?v=b5bae72a";
-import { mountC8Hall } from "./c8-hall.js?v=b5bae72a";
-import { mountC8Desk } from "./c8-desk.js?v=b5bae72a";
-import { mountC8Access } from "./c8-access.js?v=b5bae72a";
-import { mountC8Ships } from "./c8-ship.js?v=b5bae72a";
-import { mountFreight } from "./freight-tab.js?v=b5bae72a";
-import { mountTurrets } from "./turret-tab.js?v=b5bae72a";
-import { loadCounts, countOf } from "./tab-counts.js?v=b5bae72a";
-import { mountBounties } from "./bounty-tab.js?v=b5bae72a";
-import { mountToll } from "./toll-tab.js?v=b5bae72a";
-import { mountTicker, tickerStats, onTicker, tickerPulse, tickerRecent } from "./chain-ticker.js?v=b5bae72a";
-import { efmapSystems } from "./efmap.js?v=b5bae72a";
-import { mountAdmin, visibleTabs, previewingAs, setPreview } from "./admin-tab.js?v=b5bae72a";
+import { mountNeonHeader } from "./neon-header.js?v=b357d458";
+import { mountWallet, walletAddress, onWallet } from "./wallet.js?v=b357d458";
+import { DEMO } from "./demo.js?v=b357d458";
+import { mountStarmap } from "./starmap.js?v=b357d458";
+import { mountAllAuctions } from "./auctions-all.js?v=b357d458";
+import { mountNodes } from "./nodes-tab.js?v=b357d458";
+import { mountStereo } from "./stereo-tab.js?v=b357d458";
+import { mountC8Grid } from "./c8-grid.js?v=b357d458";
+import { mountC8Shops, mountC8Auctions, mountC8BuyOrders } from "./c8-market.js?v=b357d458";
+import { mountC8Lists, mountC8Armory, armorySlots } from "./c8-panels.js?v=b357d458";
+import { mountC8Projects } from "./c8-projects.js?v=b357d458";
+import { mountC8Service } from "./c8-service.js?v=b357d458";
+import { mountC8Activity, mountC8Assets, myPins } from "./c8-assets.js?v=b357d458";
+import { mountNotices } from "./c8-notices.js?v=b357d458";
+import { mountC8Hall } from "./c8-hall.js?v=b357d458";
+import { mountC8Desk } from "./c8-desk.js?v=b357d458";
+import { mountC8Access } from "./c8-access.js?v=b357d458";
+import { mountC8Ships } from "./c8-ship.js?v=b357d458";
+import { mountFreight } from "./freight-tab.js?v=b357d458";
+import { mountTurrets } from "./turret-tab.js?v=b357d458";
+import { loadCounts, countOf } from "./tab-counts.js?v=b357d458";
+import { mountBounties } from "./bounty-tab.js?v=b357d458";
+import { mountToll } from "./toll-tab.js?v=b357d458";
+import { mountTicker, tickerStats, onTicker, tickerPulse, tickerRecent } from "./chain-ticker.js?v=b357d458";
+import { efmapSystems } from "./efmap.js?v=b357d458";
+import { mountAdmin, visibleTabs, previewingAs, setPreview } from "./admin-tab.js?v=b357d458";
 const AUCTION_PKG = "0xd1783be854ef9a8eb02e66c642ee90d5da16595ae0356a368adaa2d584933f64";   // auction::house
 let routeTo = "", routeFrom = "";   // "Route to" (auction card) / a freight haul opens the Map with these filled
-import { mountSlots } from "./slots-tab.js?v=b5bae72a";
+import { mountSlots } from "./slots-tab.js?v=b357d458";
 
 // The hub's own EVE-only slots table (slots v5 create_eve_table). Empty until v5 is published and the table is
 // opened: the tab then shows demo odds. ?house=0x… tries another table read-only.
