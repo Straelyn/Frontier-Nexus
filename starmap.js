@@ -11,7 +11,7 @@
 //
 // Usage: mountStarmap(el, { to: "<system to plan to>", theme, forge: { base, key, map }, names: { [id]: "name" }, extraLinks: [{ a, b, label, toll, access }], cycle, storageKey })
 
-import { seg as segBtns, segs, syncSegs } from "./seg.js?v=71821630";
+import { seg as segBtns, segs, syncSegs } from "./seg.js?v=806e9521";
 
 export async function mountStarmap(el, opts = {}) {
   // opts.route === false: map only. Cycle 8 has no gates or catapults (travel is by slingshot), so the hubs switch the
@@ -86,7 +86,7 @@ export async function mountStarmap(el, opts = {}) {
   $(".sm-build").checked = settings.build; $(".sm-btype").value = settings.btype; $(".sm-bcost").value = settings.bcost;
   segs(el); syncSegs(el);
 
-  const data = await fetch(opts.src || "data/stars.json?v=71821630").then((r) => r.json());
+  const data = await fetch(opts.src || "data/stars.json?v=806e9521").then((r) => r.json());
   const N = data.ids.length, X = new Float32Array(N), Y = new Float32Array(N), Z = new Float32Array(N);
   for (let i = 0; i < N; i++) { X[i] = data.xyz[i * 3]; Y[i] = data.xyz[i * 3 + 1]; Z[i] = data.xyz[i * 3 + 2]; }
   const idx = new Map(data.ids.map((id, i) => [id, i]));

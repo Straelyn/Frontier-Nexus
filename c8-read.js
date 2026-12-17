@@ -11,8 +11,8 @@
 //   const inv   = await c8Items(e.inventories[0])  -> [{ typeId, variant, qty }]
 //   const m     = await c8Manifest(id)             -> { id, name, characters: [...] }
 
-import { gql } from "./gql.js?v=71821630";
-import { C8 } from "./c8-config.js?v=71821630";
+import { gql } from "./gql.js?v=806e9521";
+import { C8 } from "./c8-config.js?v=806e9521";
 
 const GQL = "https://graphql.testnet.sui.io/graphql";
 const SCALE = 1e9;

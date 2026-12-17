@@ -8,9 +8,9 @@
 //   const sales = await allPrices()   -> [{ ts, typeId, qty, price (bigint, EVE base units, whole sale), via }]
 //   unitPrice(sales, typeId)          -> recent EVE per unit (median of the last 5 sales) or null
 
-import { gqlRaw } from "./gql.js?v=71821630";
-import { C8 } from "./c8-config.js?v=71821630";
-import { c8Sales } from "./c8-read.js?v=71821630";
+import { gqlRaw } from "./gql.js?v=806e9521";
+import { C8 } from "./c8-config.js?v=806e9521";
+import { c8Sales } from "./c8-read.js?v=806e9521";
 
 const GQL = "https://graphql.testnet.sui.io/graphql";
 const EXCHANGE = "0xc23061f99b6378debe88daaa18d51fec2937908b8bad4b4b0fd60cf298bbdad5";   // C7 exchange, original id (events keep it)

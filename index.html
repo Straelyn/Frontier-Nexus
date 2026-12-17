@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FRONTIER//NEXUS</title>
-<link rel="stylesheet" href="neon-look.css?v=71821630">
-<link rel="stylesheet" href="starmap.css?v=71821630">
-<link rel="stylesheet" href="auctions.css?v=71821630">
-<link rel="stylesheet" href="nexus-accents.css?v=71821630">
+<link rel="stylesheet" href="neon-look.css?v=806e9521">
+<link rel="stylesheet" href="starmap.css?v=806e9521">
+<link rel="stylesheet" href="auctions.css?v=806e9521">
+<link rel="stylesheet" href="nexus-accents.css?v=806e9521">
 </head>
 <body class="nx">
 <main class="nx-wrap">
@@ -21,40 +21,38 @@
   <div class="nx-foot">FRONTIER//NEXUS</div>
 </main>
 
-<div id="ticker" class="tk-dock"></div>
 <script type="module">
-import { startFx } from "./fx.js?v=71821630";
-import { LOOK, LOOK_PALETTE, applyLook } from "./look.js?v=71821630";
+import { startFx } from "./fx.js?v=806e9521";
+import { LOOK, LOOK_PALETTE, applyLook } from "./look.js?v=806e9521";
 await applyLook();
-import { mountNeonHeader } from "./neon-header.js?v=71821630";
-import { mountWallet, walletAddress, onWallet } from "./wallet.js?v=71821630";
-import { DEMO } from "./demo.js?v=71821630";
-import { mountStarmap } from "./starmap.js?v=71821630";
-import { mountAllAuctions } from "./auctions-all.js?v=71821630";
-import { mountNodes } from "./nodes-tab.js?v=71821630";
-import { mountStereo } from "./stereo-tab.js?v=71821630";
-import { mountC8Grid } from "./c8-grid.js?v=71821630";
-import { mountC8Shops, mountC8Auctions, mountC8BuyOrders } from "./c8-market.js?v=71821630";
-import { mountC8Lists, mountC8Armory, armorySlots } from "./c8-panels.js?v=71821630";
-import { mountC8Projects } from "./c8-projects.js?v=71821630";
-import { mountC8Service } from "./c8-service.js?v=71821630";
-import { mountC8Activity, mountC8Assets, myPins } from "./c8-assets.js?v=71821630";
-import { mountNotices } from "./c8-notices.js?v=71821630";
-import { mountC8Hall } from "./c8-hall.js?v=71821630";
-import { mountC8Desk } from "./c8-desk.js?v=71821630";
-import { mountC8Access } from "./c8-access.js?v=71821630";
-import { mountC8Ships } from "./c8-ship.js?v=71821630";
-import { mountFreight } from "./freight-tab.js?v=71821630";
-import { mountTurrets } from "./turret-tab.js?v=71821630";
-import { loadCounts, countOf } from "./tab-counts.js?v=71821630";
-import { mountBounties } from "./bounty-tab.js?v=71821630";
-import { mountToll } from "./toll-tab.js?v=71821630";
-import { mountTicker, tickerStats, onTicker, tickerPulse, tickerRecent } from "./chain-ticker.js?v=71821630";
-import { efmapSystems } from "./efmap.js?v=71821630";
-import { mountAdmin, visibleTabs, previewingAs, setPreview } from "./admin-tab.js?v=71821630";
+import { mountNeonHeader } from "./neon-header.js?v=806e9521";
+import { mountWallet, walletAddress, onWallet } from "./wallet.js?v=806e9521";
+import { DEMO } from "./demo.js?v=806e9521";
+import { mountStarmap } from "./starmap.js?v=806e9521";
+import { mountAllAuctions } from "./auctions-all.js?v=806e9521";
+import { mountNodes } from "./nodes-tab.js?v=806e9521";
+import { mountStereo } from "./stereo-tab.js?v=806e9521";
+import { mountC8Grid } from "./c8-grid.js?v=806e9521";
+import { mountC8Shops, mountC8Auctions, mountC8BuyOrders } from "./c8-market.js?v=806e9521";
+import { mountC8Lists, mountC8Armory, armorySlots } from "./c8-panels.js?v=806e9521";
+import { mountC8Projects } from "./c8-projects.js?v=806e9521";
+import { mountC8Service } from "./c8-service.js?v=806e9521";
+import { mountC8Activity, mountC8Assets, myPins } from "./c8-assets.js?v=806e9521";
+import { mountNotices } from "./c8-notices.js?v=806e9521";
+import { mountC8Hall } from "./c8-hall.js?v=806e9521";
+import { mountC8Desk } from "./c8-desk.js?v=806e9521";
+import { mountC8Access } from "./c8-access.js?v=806e9521";
+import { mountC8Ships } from "./c8-ship.js?v=806e9521";
+import { mountFreight } from "./freight-tab.js?v=806e9521";
+import { mountTurrets } from "./turret-tab.js?v=806e9521";
+import { loadCounts, countOf } from "./tab-counts.js?v=806e9521";
+import { mountBounties } from "./bounty-tab.js?v=806e9521";
+import { mountToll } from "./toll-tab.js?v=806e9521";
+import { efmapSystems } from "./efmap.js?v=806e9521";
+import { mountAdmin, visibleTabs, previewingAs, setPreview } from "./admin-tab.js?v=806e9521";
 const AUCTION_PKG = "0xd1783be854ef9a8eb02e66c642ee90d5da16595ae0356a368adaa2d584933f64";   // auction::house
 let routeTo = "", routeFrom = "";   // "Route to" (auction card) / a freight haul opens the Map with these filled
-import { mountSlots } from "./slots-tab.js?v=71821630";
+import { mountSlots } from "./slots-tab.js?v=806e9521";
 
 // The hub's own EVE-only slots table (slots v5 create_eve_table). Empty until v5 is published and the table is
 // opened: the tab then shows demo odds. ?house=0x… tries another table read-only.
@@ -65,12 +63,8 @@ localStorage.removeItem("hub:slots");
 
 mountNeonHeader(document.getElementById("head"), {
   name: "FRONTIER//NEXUS",
-  pulse: { on: onTicker, read: tickerPulse, recent: tickerRecent },   // the ring's pulse mode (5 quick clicks on its hub)
   lines: [   // dry readouts under the title, typed out in turn; a function is read when its turn comes (empty = skipped)
     () => { const n = efmapSystems(); return n ? `link stable · ${n.toLocaleString()} systems reported on EF-Map` : `link stable · ${(24026).toLocaleString()} systems indexed`; },   // EF-Map count once efmap.js has the API
-    () => { const t = tickerStats(); return t.started ? `${t.events.toLocaleString()} chain events since login` : "listening to the chain"; },
-    () => { const t = tickerStats(); return t.started ? `${t.kills} kill${t.kills === 1 ? "" : "s"} · ${t.jumps.toLocaleString()} jumps logged` : ""; },
-    () => { const m = tickerStats().move; return m ? `${m.name.toLowerCase()} ${m.pct >= 0 ? "+" : "−"}${Math.abs(m.pct).toFixed(1)}% this week${m.demo ? " (demo)" : ""}` : ""; },
     DEMO ? "4 nodes online · fuel 62% (demo)" : "",
     () => `session ${new Date(performance.now()).toISOString().slice(11, 19)}`,
     () => { const n = document.querySelectorAll("#notices .nt").length + (parseInt(document.querySelector("#notices [data-open]")?.textContent, 10) || 0);
@@ -177,8 +171,6 @@ function render() {
   if (cur === "Map") { mountStarmap(document.getElementById("starmap"), { route: false, pins: myPins(), share: "efmap", from: routeFrom, to: routeTo, theme: { star: "185,178,196", hot: "240,223,180", route: "180,140,255", gate: "122,216,240", text: "#e4dccb", dim: "#7c7590", font: "12px 'IBM Plex Mono', monospace" } }); routeTo = routeFrom = ""; }
 }
 const PELUSIUM_PKG = "0x9d4e29989a49ba2e32384498ec0d146a230c3e7ca15d476c80adce42209ddb7e";   // Pelusium's live package (original id)
-mountTicker(document.getElementById("ticker"), { prefix: "nx", packages: [{ pkg: AUCTION_PKG, label: "Auctions" }, { pkg: PELUSIUM_PKG, label: "Pelusium" }],
-  onSystem: (id) => { routeTo = id; cur = "Map"; render(); } });
 mountNotices(document.getElementById("notices"), { prefix: "nx", onGo: (tab) => { cur = tab; render(); document.getElementById("tabs").scrollIntoView({ block: "nearest" }); } });
 document.getElementById("asbar").addEventListener("click", (e) => { if (e.target.closest("[data-back]")) { setPreview("neon", "Admins"); cur = "Admin"; render(); } });
 document.getElementById("tabs").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b) { cur = b.dataset.k; render(); } });

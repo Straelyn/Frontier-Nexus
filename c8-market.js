@@ -9,15 +9,15 @@
 // buyer's storage and the seller is paid in the same step.
 // Usage: mountC8Shops(el, { prefix }) · mountC8Auctions(el, { prefix }) · mountC8BuyOrders(el, { prefix, unit })
 
-import { DEMO, emptyPanel } from "./demo.js?v=71821630";
-import { C8 } from "./c8-config.js?v=71821630";
-import { c8Listings, c8Auctions, c8Stock, c8EntityName, c8Online, c8Pilot, c8Sales, c8ShipAuctions, c8Fit, c8MyBids, c8BuyOrders } from "./c8-read.js?v=71821630";
-import { buyOrderCreate, buyOrderFill, buyOrderCancel, TxRecorder } from "./c8-tx.js?v=71821630";
-import { priceChart, chartHover, demoSales, hasThrusters } from "./c8-assets.js?v=71821630";
-import { allPrices } from "./prices.js?v=71821630";
-import { seg, segs } from "./seg.js?v=71821630";
-import { setCount } from "./tab-counts.js?v=71821630";
-import * as LL from "./longlist.js?v=71821630";
+import { DEMO, emptyPanel } from "./demo.js?v=806e9521";
+import { C8 } from "./c8-config.js?v=806e9521";
+import { c8Listings, c8Auctions, c8Stock, c8EntityName, c8Online, c8Pilot, c8Sales, c8ShipAuctions, c8Fit, c8MyBids, c8BuyOrders } from "./c8-read.js?v=806e9521";
+import { buyOrderCreate, buyOrderFill, buyOrderCancel, TxRecorder } from "./c8-tx.js?v=806e9521";
+import { priceChart, chartHover, demoSales, hasThrusters } from "./c8-assets.js?v=806e9521";
+import { allPrices } from "./prices.js?v=806e9521";
+import { seg, segs } from "./seg.js?v=806e9521";
+import { setCount } from "./tab-counts.js?v=806e9521";
+import * as LL from "./longlist.js?v=806e9521";
 
 const E = 10n ** 9n, H = 3600e3, DAY = 24 * H;
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
@@ -31,7 +31,7 @@ function left(ms) {
   return d ? `${d}d ${h}h` : h ? `${h}h ${m}m` : `${m}m ${s % 60}s`;
 }
 let NAMES = {}, ICONS = new Set();
-const assets = Promise.all([fetch("data/items.json?v=71821630").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=71821630").then((r) => r.json()).catch(() => [])])
+const assets = Promise.all([fetch("data/items.json?v=806e9521").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=806e9521").then((r) => r.json()).catch(() => [])])
   .then(([n, i]) => { NAMES = n; ICONS = new Set(i); });
 const itemName = (t) => NAMES[String(t)] || `Item ${t}`;
 const img = (t, qty) => `<div class="aa-img">${ICONS.has(Number(t)) ? `<img src="icons/${t}.png" alt="" draggable="false">` : `<span class="aa-noimg">?</span>`}${qty ? `<span class="qty">${Number(qty).toLocaleString()}</span>` : ""}</div>`;

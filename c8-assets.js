@@ -4,18 +4,18 @@
 // modules; c8Moves(unit) for activity. Everything falls back to demo data (DEMO tag) until there's something to read.
 // Usage: mountC8Activity(el, { prefix, unit, slots, auditor }) · mountC8Assets(el, { prefix, wallet }) · priceChart(sales, opts)
 
-import { DEMO, emptyPanel } from "./demo.js?v=71821630";
-import * as LL from "./longlist.js?v=71821630";
-import { C8 } from "./c8-config.js?v=71821630";
-import { c8Pilot, c8Owned, c8Entity, c8Items, c8Fit, c8Moves } from "./c8-read.js?v=71821630";
-import { seg, segs } from "./seg.js?v=71821630";
-import { allPrices, unitPrice } from "./prices.js?v=71821630";
+import { DEMO, emptyPanel } from "./demo.js?v=806e9521";
+import * as LL from "./longlist.js?v=806e9521";
+import { C8 } from "./c8-config.js?v=806e9521";
+import { c8Pilot, c8Owned, c8Entity, c8Items, c8Fit, c8Moves } from "./c8-read.js?v=806e9521";
+import { seg, segs } from "./seg.js?v=806e9521";
+import { allPrices, unitPrice } from "./prices.js?v=806e9521";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
 const plural = (n, w) => `${Number(n).toLocaleString()} ${w}${n === 1 ? "" : "s"}`;
 const H = 3600e3, DAY = 24 * H;
 let NAMES = {}, ICONS = new Set();
-export const assets = Promise.all([fetch("data/items.json?v=71821630").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=71821630").then((r) => r.json()).catch(() => [])])
+export const assets = Promise.all([fetch("data/items.json?v=806e9521").then((r) => r.json()).catch(() => ({})), fetch("data/icons.json?v=806e9521").then((r) => r.json()).catch(() => [])])
   .then(([n, i]) => { NAMES = n; ICONS = new Set(i); });
 export const itemName = (t) => NAMES[String(t)] || `Item ${t}`;
 const icon = (t) => (ICONS.has(Number(t)) ? `<img src="icons/${t}.png" alt="" draggable="false">` : `<span class="aa-noimg">?</span>`);
