@@ -16,6 +16,7 @@
   <nav class="nx-tabs" id="tabs"></nav>
   <div id="notices"></div>
   <section id="view"></section>
+  <section id="stereo" hidden></section>
   <div class="nx-foot">FRONTIER//NEXUS · MOCKUP · BUILD 0</div>
 </main>
 
@@ -28,6 +29,7 @@ import { mountNeonHeader } from "./neon-header.js";
 import { mountStarmap } from "./starmap.js";
 import { mountAllAuctions } from "./auctions-all.js";
 import { mountNodes } from "./nodes-tab.js";
+import { mountStereo } from "./stereo-tab.js";
 import { mountC8Grid } from "./c8-grid.js";
 import { mountC8Shops, mountC8Auctions, mountC8BuyOrders } from "./c8-market.js";
 import { mountC8Lists, mountC8Armory, armorySlots } from "./c8-panels.js";
@@ -75,14 +77,19 @@ mountNeonHeader(document.getElementById("head"), {
   // typing "slots" opens (or hides again) the hidden slots tab
   words: { slots: () => { slotsOpen = !slotsOpen || cur !== "Slots"; cur = slotsOpen ? "Slots" : (cur === "Slots" ? "Storage" : cur); render(); } },
 });
-startFx({
+// Visuals run only while you're using this window: unfocused (you're flying) or closed, they stop. Saves the game's frames.
+let fx = null;
+const fxSync = () => { window.__stereoIdle = !(document.visibilityState === "visible" && document.hasFocus()); if (!window.__stereoIdle && !fx) fx = startFx(fxOpts); else if (window.__stereoIdle && fx) { fx.stop(); fx = null; } };
+addEventListener("focus", fxSync); addEventListener("blur", fxSync); document.addEventListener("visibilitychange", fxSync);
+setTimeout(() => { if (document.visibilityState === "visible") { window.__stereoIdle = false; fx = startFx(fxOpts); } }, 0);
+const fxOpts = {
   palette: LOOK_PALETTE[LOOK],
   dots: LOOK === "drifter" ? [[255, 112, 36], [196, 38, 12], [255, 214, 150]] : undefined,   // black-hole reds: orange, deep red, a rare hot gold (user 2026-12-07)
   rings: false,   // no glyph rings (user 2026-12-03); the floating glyphs stay
   wordEvery: 2, runeAlpha: 1.5,   // more of the drifting glyphs are whole words, a little brighter
   embers: 44, sparks: 14, runes: 8,
   words: ["KEEPER", "NODE", "GRID", "RELIC", "VOID"],   // drawn in KEEP script (fx.js)
-});
+};
 
 const TABS = {
   Storage: { html: `<div class="nx-panel"><h2>Armory slots <span class="n">Cycle 8 preview</span></h2><div id="c8armory"></div></div>
@@ -103,11 +110,13 @@ const TABS = {
   "Toll gates": { own: true, html: `<div class="nx-panel"><h2>Toll gates</h2><div id="toll"></div></div>` },
   Turrets: { html: `<div class="nx-panel"><h2>GUN.exe <span class="n">who your turrets shoot</span></h2><div id="turrets"></div></div>` },
   Slots: { hidden: true, html: `<div class="nx-panel" id="slots"></div>` },
+  Stereo: { html: "" },   // >_STEREO lives in #stereo, mounted once and only hidden on other tabs, so music keeps playing
   Bounties: { html: `<div class="nx-panel"><h2>Restitution index <span class="n">EVE on a pilot's head</span></h2><div id="bounties"></div></div>` },
   Admin: { html: `<div class="nx-panel"><h2>Admin <span class="n">units · lists · panels</span></h2><div id="admin"></div></div>
     <div class="nx-panel" style="margin-top:14px"><h2>Lists <span class="n">Cycle 8 preview</span></h2><div id="c8lists"></div></div>` },
 };
 let cur = "Storage";
+{ const t = new URLSearchParams(location.search).get("tab"); if (t) { const k = Object.keys(TABS).find((x) => x.toLowerCase() === t.toLowerCase()); if (k && !TABS[k].hidden) cur = k; } }   // ?tab=stereo opens on that tab
 function renderTabs() {
   const shown = visibleTabs("neon", Object.keys(TABS)), as = previewingAs("neon");
   if (!shown.includes(cur) && cur !== "Admin") cur = shown[0] || "Map";   // the admin keeps the Admin view while previewing
@@ -138,6 +147,9 @@ document.fonts?.ready.then(() => setTimeout(lightSoon, 50));   // the title move
 function render() {
   renderTabs();
   document.getElementById("view").innerHTML = TABS[cur].html;
+  const stereo = document.getElementById("stereo");
+  if (cur === "Stereo") mountStereo(stereo);
+  stereo.hidden = cur !== "Stereo";
   if (cur === "Slots") mountSlots(document.getElementById("slots"), { house: new URLSearchParams(location.search).get("house") || MY_SLOTS_HOUSE, v5: SLOTS_V5_PKG });
   if (cur === "Auction") mountAllAuctions(document.getElementById("all-auctions"), { pkg: AUCTION_PKG, onRoute: (sys) => { routeTo = sys; cur = "Map"; render(); } });
   if (cur === "Auction") mountC8Auctions(document.getElementById("c8auctions"), { unit: new URLSearchParams(location.search).get("unit") || "", prefix: "nx" });

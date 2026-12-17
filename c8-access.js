@@ -35,6 +35,7 @@ const STEPS = {
   "inventory::BridgeIn": { game: true, say: () => "the game moves items in" },
   "inventory::BridgeOut": { game: true, say: () => "the game moves items out" },
   "grid_fuel::DepositFuel": { perm: "grid_fuel::Refuel", say: () => "refuel it" },
+  "docking::DockAction": { perm: "docking::Dock", say: () => "dock here" },   // CCP 1.1.31: docking checks the unit's Dock permission
   "grid_fuel::FuelBay": { perm: "grid_fuel::OperateFuelBay", say: () => "switch a fuel bay" },
   "grid_generator::Generator": { perm: "grid_generator::OperateGenerator", say: () => "run a generator" },
   "grid_load::GenericModule": { perm: "grid_load::OperateModule", say: () => "switch a module on or off" },

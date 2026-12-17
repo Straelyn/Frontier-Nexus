@@ -10,7 +10,7 @@
 
 import { C8 } from "./c8-config.js";
 
-const P = C8.packages;
+const P = { ...C8.packages, ...(C8.calls || {}) };   // calls go to the newest published code; types keep the original ids
 const call = (tx, pkg, mod, fn, args, typeArguments) => tx.moveCall({ target: `${pkg}::${mod}::${fn}`, arguments: args, ...(typeArguments ? { typeArguments } : {}) });
 const obj = (tx, x) => (typeof x === "string" ? tx.object(x) : x);
 const opt = (tx, v) => tx.pure.option("u64", v == null ? null : BigInt(v));

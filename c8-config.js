@@ -3,7 +3,7 @@
 // Pick one with ?c8=live|ptu|test (remembered in localStorage "c8:env"). Default: live once its ids are filled, else ptu.
 // At launch: copy deployments/live/world.json packages + sharedObjects into LIVE below and set its tenant. Notes: c8-reference/C8-NOTES.md.
 
-const LIVE = {   // release 1.1.27, published 2026-12-14 (deployments/live/world.json), read 2026-12-15; Sui testnet
+const LIVE = {   // release 1.1.27 published 2026-12-14, upgraded to 1.1.31 on 2026-12-16 (deployments/live/world.json), read 2026-12-15; Sui testnet
   packages: {
     core: "0x69391a9f041505d76bca1377f013a71c3330512925a2ba8b66585cd459a63c68",
     character: "0xb7e1d0005ca7a53bb38ed60070738dd03372440c4e0a09d43987e7dc46349c12",
@@ -24,6 +24,20 @@ const LIVE = {   // release 1.1.27, published 2026-12-14 (deployments/live/world
     eveCurrency: "0x9edcd6fb4c430845ff1309edffbd5f20b15e67855f153713678b862bfd169434",
   },
   tenant: "stillness",   // from live EntityCreated keys 2026-12-15
+  // Upgraded by CCP to release 1.1.31 on 2026-12-16 (every package version 2). The ids above stay the ORIGINAL ids:
+  // types and events keep them for good. Calls go to the newest code here (re-read from deployments/live/world.json).
+  calls: {
+    core: "0x229a60f49a128e566b5a9b38de03cb5509a7affac5a4807854f0555e5f0c421f",
+    character: "0x71610402423d68b6ae2a6ac42acbafeddb5b39feb59663b3223e83d2b9fde710",
+    metadata: "0x06fef82b2ea3805244db8d36345bc765aa77dbd5929b556b42b29abba6a91c17",
+    creation: "0x93375adfa778e1a85bf752b6a82980489dfd34475839060e14764bcacb06bbb8",
+    variant: "0xff08d0138afc5ca4eaae8f0b100bb917c8acc8aad81a62f8a96f1018997a1b17",
+    power: "0xca40c5f12024dc2e0328888a2ab45d5ebfe613299d34cad15d8e52449ccefda9",
+    inventory: "0x288461f0e286dd917213633966543fa2bf7fe0946e81807b3f1a192b982afe41",
+    generic_module: "0x2584505e923d0fe754b908132e26f25b64c0d74c1f377900b1c73ee11c3d2b21",
+    killmail: "0x0eca57223767c8b876ca324a33658977e163c039995dc29f07d7e9a982338cf2",
+    currency: "0x6650288590f434ffcd4d12b00486980cfd686d70da31c72e115847b199dea363",
+  },
   eve: "0x6650288590f434ffcd4d12b00486980cfd686d70da31c72e115847b199dea363::EVE::EVE",
 };
 

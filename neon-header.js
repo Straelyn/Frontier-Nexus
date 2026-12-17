@@ -94,6 +94,7 @@ export function mountNeonHeader(el, { name, eyebrow = "EVE Frontier", sub = "", 
     outer.setAttribute("transform", `rotate(${a} 165 165)`);
     inner.setAttribute("transform", `rotate(${b} 165 165)`);
     if (pulseOn) { sw = (sw + 90 * dt) % 360; sweep.setAttribute("transform", `rotate(${sw - 90} 165 165)`); }
+    if (window.__stereoIdle) { setTimeout(() => requestAnimationFrame(tick), 500); return; }   // idle window: barely tick
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
